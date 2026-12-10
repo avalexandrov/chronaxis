@@ -2,23 +2,7 @@
 
 A thin React adapter for the framework-independent Chronaxis browser engine.
 
-```tsx
-import { useRef } from 'react';
-import { Timeline, type TimelineInstance } from '@chronaxis/react';
-import '@chronaxis/browser/styles.css';
-
-const timelineRef = useRef<TimelineInstance<TaskData>>(null);
-
-<Timeline<TaskData>
-  ref={timelineRef}
-  rows={rows}
-  items={items}
-  initialRange={{ start: '2026-01-01', end: '2026-04-01' }}
-  overlap={{ mode: 'stack' }}
-  style={{ height: 500 }}
-  onSelectionChange={(event) => console.log(event.selectedItem)}
-/>
-```
+[Complete React quickstart](https://avalexandrov.github.io/chronaxis/guide/react/)
 
 Reactive props are `rows`, `items`, event callbacks, and DOM customization callbacks. `initialRange`, `viewport`, `interactions`, `overlap`, and geometry props are read when the component mounts. `overlap` defaults to `overlay`; set `overlap={{ mode: 'stack' }}` for separate lanes and automatic row growth when work overlaps in a row. Changing a creation-time prop after mount does not reconfigure the existing timeline. Viewport and selection state remain inside Chronaxis and are available through the forwarded `TimelineInstance` ref.
 

@@ -2,6 +2,8 @@
 
 A thin Vue 3 adapter for the Chronaxis browser timeline.
 
+[Complete Vue quickstart](https://avalexandrov.github.io/chronaxis/guide/vue/)
+
 ```vue
 <script setup lang="ts">
 import { ref } from 'vue';

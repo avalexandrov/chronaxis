@@ -1,5 +1,7 @@
 import { defineConfig, devices } from '@playwright/test';
 
+const siteBase = process.env.SITE_BASE ?? '/';
+
 export default defineConfig({
   testDir: './tests/browser',
   fullyParallel: true,
@@ -22,7 +24,7 @@ export default defineConfig({
     },
     {
       command: 'npm run preview -w @chronaxis/site -- --port 4176',
-      url: 'http://127.0.0.1:4176',
+      url: `http://127.0.0.1:4176${siteBase}`,
       reuseExistingServer: !process.env.CI,
     },
     {

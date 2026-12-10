@@ -2,17 +2,9 @@
 
 Accessible interactive DOM/SVG timelines powered by `@chronaxis/core`.
 
-```ts
-import { createTimeline } from '@chronaxis/browser';
-import '@chronaxis/browser/styles.css';
+[Complete Vanilla TypeScript quickstart](https://avalexandrov.github.io/chronaxis/guide/vanilla/)
 
-const timeline = createTimeline(container, {
-  range: { start: '2026-01-01', end: '2026-04-01' },
-  rows: [{ id: 'delivery', label: 'Delivery' }],
-  items: [{ id: 'build', rowId: 'delivery', start: '2026-01-05', end: '2026-02-20' }],
-  overlap: { mode: 'stack' },
-});
-```
+Import `@chronaxis/browser/styles.css` once in your application so the production bundle includes the base styles.
 
 Overlap defaults to the backwards-compatible `overlay` mode. `stack` gives same-row concurrent items separate vertical lanes and expands rows automatically; use `laneGap` to override its 4px default. This is creation-time layout configuration.
 

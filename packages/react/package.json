@@ -1,14 +1,14 @@
 {
   "name": "@chronaxis/react",
   "version": "0.3.0",
-  "description": "Thin React adapter for the Chronaxis timeline engine.",
+  "description": "React timeline component for project release plans, deployments, and event histories.",
   "keywords": ["timeline", "typescript", "visualization", "scheduler", "react"],
   "repository": {
     "type": "git",
     "url": "git+https://github.com/avalexandrov/chronaxis.git",
     "directory": "packages/react"
   },
-  "homepage": "https://github.com/avalexandrov/chronaxis#readme",
+  "homepage": "https://avalexandrov.github.io/chronaxis/guide/react/",
   "bugs": "https://github.com/avalexandrov/chronaxis/issues",
   "license": "MIT",
   "type": "module",

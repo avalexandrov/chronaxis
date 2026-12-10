@@ -1,14 +1,14 @@
 {
   "name": "@chronaxis/core",
   "version": "0.3.0",
-  "description": "Framework-independent timeline normalization, navigation, and layout engine.",
+  "description": "DOM-free TypeScript timeline layout, time normalization, and viewport math.",
   "keywords": ["timeline", "typescript", "visualization", "scheduler"],
   "repository": {
     "type": "git",
     "url": "git+https://github.com/avalexandrov/chronaxis.git",
     "directory": "packages/core"
   },
-  "homepage": "https://github.com/avalexandrov/chronaxis#readme",
+  "homepage": "https://avalexandrov.github.io/chronaxis/guide/api/",
   "bugs": "https://github.com/avalexandrov/chronaxis/issues",
   "license": "MIT",
   "type": "module",

@@ -1,0 +1,12 @@
+{
+  "$schema": "https://context7.com/schema/context7.json",
+  "projectTitle": "Chronaxis",
+  "description": "An ESM TypeScript library for interactive deployment, project release, resource booking, and event timelines, with a browser renderer, React and Vue adapters, and a DOM-free layout engine.",
+  "folders": ["docs/guides", "packages"],
+  "excludeFolders": ["src", "dist", "type-tests"],
+  "rules": [
+    "Import @chronaxis/browser/styles.css in the client application that renders the timeline.",
+    "Set overlap.mode to stack during creation for overlapping items in the same row. Omit end for a point event.",
+    "Use the mounted instance's setRange method to change the viewport after mount."
+  ]
+}

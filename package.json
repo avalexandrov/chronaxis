@@ -16,6 +16,7 @@
     "dev:vue": "npm run build -w @chronaxis/core && npm run build -w @chronaxis/browser && npm run build -w @chronaxis/vue && npm run dev -w @chronaxis/vue-example",
     "test": "npm run build:packages && npm run test -w @chronaxis/core && npm run test -w @chronaxis/browser && npm run test -w @chronaxis/react && npm run test -w @chronaxis/vue",
     "test:browser": "playwright test",
+    "test:quickstarts": "node tests/fixtures/quickstarts/check.mjs",
     "typecheck": "npm run build:packages && npm run typecheck -w @chronaxis/vue && npm run typecheck -w @chronaxis/vanilla-example && npm run typecheck -w @chronaxis/performance-example && npm run typecheck -w @chronaxis/react-example && npm run typecheck -w @chronaxis/vue-example && npm run typecheck -w @chronaxis/site",
     "perf": "npm run build -w @chronaxis/core && npm run build -w @chronaxis/browser && npm run build -w @chronaxis/performance-example && npm run preview -w @chronaxis/performance-example",
     "build:site": "npm run build:packages && npm run build -w @chronaxis/vanilla-example && npm run build -w @chronaxis/react-example && npm run build -w @chronaxis/vue-example && npm run build -w @chronaxis/site && node site/copy-demos.mjs"

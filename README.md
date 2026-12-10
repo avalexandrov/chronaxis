@@ -6,6 +6,10 @@ Chronaxis is a TypeScript library for interactive timeline and chart-style inter
 
 **[Explore the interactive demos and guides](https://avalexandrov.github.io/chronaxis/)**
 
+[Package and API reference](docs/guides/api.md) · [Release documentation](docs/guides/versions.md) · [Plain-text documentation index](https://avalexandrov.github.io/chronaxis/llms.txt)
+
+Coding agents can use the [Chronaxis integration skill](skills/chronaxis/SKILL.md) for package selection and framework-specific setup.
+
 [![npm version](https://img.shields.io/npm/v/%40chronaxis%2Fbrowser.svg)](https://www.npmjs.com/package/@chronaxis/browser)
 [![weekly downloads](https://img.shields.io/npm/dw/%40chronaxis%2Fbrowser.svg)](https://www.npmjs.com/package/@chronaxis/browser)
 
@@ -72,85 +76,19 @@ The Vue package also requires DOM typings.
 
 ## Vanilla JavaScript / TypeScript
 
-```ts
-import { createTimeline, type TimelineItem, type TimelineRow } from '@chronaxis/browser';
-import '@chronaxis/browser/styles.css';
-
-const rows: TimelineRow[] = [{ id: 'delivery', label: 'Delivery' }];
-const items: TimelineItem[] = [{
-  id: 'implementation',
-  rowId: 'delivery',
-  start: '2026-01-05',
-  end: '2026-02-20',
-  label: 'Implementation',
-}];
-
-const timeline = createTimeline(document.querySelector('#timeline')!, {
-  range: { start: '2026-01-01', end: '2026-04-01' },
-  rows,
-  items,
-});
-
-timeline.zoomIn();
-// Call timeline.destroy() before permanently removing the host.
-```
-
-Give the host a meaningful width. Chronaxis calculates its own height from the ruler and rows.
+Follow the [Vanilla TypeScript quickstart](docs/guides/vanilla.md) to create a host, mount the timeline, and change its range. Give the host a usable width. Chronaxis calculates the height from its ruler and rows. Call `destroy()` when removing an imperative mount.
 
 ## React
 
-```tsx
-import { useRef } from 'react';
-import { Timeline, type TimelineInstance, type TimelineItem } from '@chronaxis/react';
-import '@chronaxis/browser/styles.css';
-
-interface TaskData { owner: string }
-
-const ref = useRef<TimelineInstance<TaskData>>(null);
-const items: TimelineItem<TaskData>[] = [/* ... */];
-
-<Timeline<TaskData>
-  ref={ref}
-  aria-label="Project timeline"
-  style={{ height: 500 }}
-  rows={rows}
-  items={items}
-  initialRange={{ start: '2026-01-01', end: '2026-04-01' }}
-  onItemClick={({ item }) => console.log(item.data?.owner)}
-/>
-```
-
-`rows`, `items`, event handlers, and DOM customization callbacks are reactive. `initialRange`, `viewport`, `interactions`, `overlap`, and geometry options are creation-time props; changing them after mount does not recreate or reconfigure the instance. Range and selection are owned by Chronaxis and can be observed through events or changed through the forwarded `TimelineInstance` ref. Ordinary safe `div` attributes are passed to the outer element.
+Follow the [React quickstart](docs/guides/react.md) for a complete client component and range control. `rows`, `items`, event handlers, and DOM customization callbacks are reactive. `initialRange`, `viewport`, `interactions`, `overlap`, and geometry options apply at mount. The forwarded `TimelineInstance` ref provides range and selection commands.
 
 ## Vue
 
-```vue
-<script setup lang="ts">
-import { ref } from 'vue';
-import { Timeline, type ChronaxisVueHandle, type TimelineItem } from '@chronaxis/vue';
-import '@chronaxis/browser/styles.css';
-
-interface TaskData { owner: string }
-const rows = [{ id: 'work', label: 'Work' }];
-const items = ref<TimelineItem<TaskData>[]>([
-  { id: 'task', rowId: 'work', start: '2026-01-05', data: { owner: 'Alex' } },
-]);
-const timeline = ref<ChronaxisVueHandle<TaskData> | null>(null);
-</script>
-
-<template>
-  <button @click="timeline?.instance?.fit()">Fit</button>
-  <Timeline ref="timeline" :rows="rows" :items="items"
-    :initial-range="{ start: '2026-01-01', end: '2026-04-01' }"
-    @item-click="(event) => console.log(event.item.data?.owner)" />
-</template>
-```
-
-Replace `rows` or `items` arrays to update data; nested in-place edits are not watched. Changes to both in one Vue update use one atomic `setData()` call. `initialRange`, `viewport`, `interactions`, `overlap`, and geometry options apply on mount; the exposed instance controls the range afterward. Vue events retain browser payloads and item data typing. DOM customization props use browser `Node` or string callbacks rather than Vue slots or VNodes. See the [Vue package README](packages/vue/README.md) for details.
+Follow the [Vue quickstart](docs/guides/vue.md) for a complete Vite integration. Replace the `rows` or `items` arrays to update data. Changes to both in one Vue update use one atomic `setData()` call. `initialRange`, `viewport`, `interactions`, `overlap`, and geometry options apply at mount. The template ref exposes the instance for range and selection commands. [Vue package README](packages/vue/README.md)
 
 ## Data model
 
-Rows require unique, non-empty `id` values and labels. Items require a unique `id`, a valid `rowId`, ordered `start`/`end` values, and may include a label and generic application data. Inputs are copied and time values are normalized to numeric timestamps at the package boundary.
+Rows require unique, non-empty `id` values and labels. Items require a unique `id`, a valid `rowId`, and a `start` time. Omit `end` for a point event or provide an `end` at or after `start`. Items can also carry a label and typed application data. Inputs are copied and time values are normalized to numeric timestamps at the package boundary.
 
 ```ts
 interface TimelineRow {
@@ -163,7 +101,7 @@ interface TimelineItem<T = unknown> {
   id: string;
   rowId: string;
   start: number | Date | string;
-  end: number | Date | string;
+  end?: number | Date | string;
   label?: string;
   data?: T;
 }
@@ -295,6 +233,7 @@ npm test
 npm run typecheck
 npm run build
 npm run test:browser
+npm run test:quickstarts -- --browser
 ```
 
 Use `npm run dev` for the vanilla example, `npm run dev:react` for React, and `npm run perf` for the developer benchmark. The [Phase 8 API inventory](docs/api-audit-phase-8.md) records the reviewed public surface.

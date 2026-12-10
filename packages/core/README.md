@@ -2,6 +2,8 @@
 
 DOM-independent timeline normalization, scale, ruler, layout, and viewport math.
 
+[Package and API reference](https://avalexandrov.github.io/chronaxis/guide/api/)
+
 ```ts
 import { layoutTimeline, normalizeItems } from '@chronaxis/core';
 

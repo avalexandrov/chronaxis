@@ -1,14 +1,14 @@
 {
   "name": "@chronaxis/browser",
   "version": "0.3.0",
-  "description": "Accessible interactive DOM/SVG timelines powered by Chronaxis core.",
+  "description": "Interactive TypeScript timelines for deployments, release plans, and resource schedules.",
   "keywords": ["timeline", "typescript", "visualization", "scheduler", "browser"],
   "repository": {
     "type": "git",
     "url": "git+https://github.com/avalexandrov/chronaxis.git",
     "directory": "packages/browser"
   },
-  "homepage": "https://github.com/avalexandrov/chronaxis#readme",
+  "homepage": "https://avalexandrov.github.io/chronaxis/guide/vanilla/",
   "bugs": "https://github.com/avalexandrov/chronaxis/issues",
   "license": "MIT",
   "type": "module",
