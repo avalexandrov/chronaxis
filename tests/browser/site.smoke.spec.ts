@@ -1,14 +1,14 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 
-const origin = 'http://127.0.0.1:4176';
+const origin = `http://127.0.0.1:4176${(process.env.SITE_BASE ?? '/').replace(/\/$/, '')}`;
 
 test.describe('static discovery site', () => {
   test('home hero, keyboard selection, framework tabs, and live demos', async ({ page }) => {
     const errors: string[] = [];
     page.on('pageerror', (error) => errors.push(error.message));
     page.on('console', (message) => { if (message.type() === 'error') errors.push(message.text()); });
-    await page.goto(origin);
+    await page.goto(`${origin}/`);
     await expect(page.getByRole('heading', { name: 'Framework-agnostic timelines for the web.' })).toBeVisible();
     const hero = page.getByLabel('Product launch timeline');
     const item = hero.getByRole('button', { name: 'Release scope' });
@@ -73,11 +73,48 @@ test.describe('static discovery site', () => {
     }
   });
 
-  test('guide and performance routes render', async ({ page }) => {
-    for (const route of ['guide/vanilla/', 'guide/react/', 'guide/vue/', 'performance/']) {
-      await page.goto(`${origin}/${route}`);
-      await expect(page.locator('main h1')).toBeVisible();
-      await expect(page.locator('main a').first()).toBeVisible();
+  test('performance route renders', async ({ page }) => {
+    await page.goto(`${origin}/performance/`);
+    await expect(page.locator('main h1')).toBeVisible();
+    await expect(page.locator('main a').first()).toBeVisible();
+  });
+
+  test('documentation index links to fetchable Markdown', async ({ request }) => {
+    const index = await request.get(`${origin}/llms.txt`);
+    expect(index.ok()).toBe(true);
+    const text = await index.text();
+    expect(text).toContain('# Chronaxis');
+    const links = [...text.matchAll(/\]\((guide\/[a-z]+\.md)\)/g)].map(([, path]) => path);
+    expect(links).toEqual(['guide/vanilla.md', 'guide/react.md', 'guide/vue.md', 'guide/api.md', 'guide/versions.md']);
+    for (const link of links) {
+      const markdown = await request.get(new URL(link!, index.url()).toString());
+      expect(markdown.ok()).toBe(true);
+      expect(await markdown.text()).toMatch(/^# /);
     }
   });
+});
+
+test.describe('documentation without JavaScript', () => {
+  test.use({ javaScriptEnabled: false });
+
+  for (const [slug, command, entryPoint] of [
+    ['vanilla', 'npm install @chronaxis/browser', 'createTimeline'],
+    ['react', 'npm install @chronaxis/react @chronaxis/browser', 'createRoot'],
+    ['vue', 'npm install @chronaxis/vue @chronaxis/browser vue', 'createApp'],
+  ] as const) {
+    test(`${slug} shows the installation command and example`, async ({ page }) => {
+      await page.goto(`${origin}/guide/${slug}/`);
+      await expect(page.locator('main h1')).toBeVisible();
+      await expect(page.locator('main pre').filter({ hasText: command })).toBeVisible();
+      await expect(page.locator('main pre').filter({ hasText: entryPoint })).toBeVisible();
+      const markdown = page.getByRole('link', { name: 'View as Markdown' });
+      const url = new URL((await markdown.getAttribute('href'))!, page.url());
+      expect(url.toString()).toBe(`${origin}/guide/${slug}.md`);
+      await page.getByRole('navigation', { name: 'Documentation' }).getByRole('link', { name: 'Package and API reference' }).click();
+      await expect(page).toHaveURL(`${origin}/guide/api/`);
+      await expect(page.getByRole('heading', { name: 'Chronaxis package and API reference' })).toBeVisible();
+      await page.getByRole('navigation', { name: 'Documentation' }).getByRole('link', { name: 'Release documentation' }).click();
+      await expect(page.getByRole('heading', { name: 'Chronaxis release documentation' })).toBeVisible();
+    });
+  }
 });

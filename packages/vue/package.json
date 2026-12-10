@@ -1,14 +1,14 @@
 {
   "name": "@chronaxis/vue",
   "version": "0.3.0",
-  "description": "Thin Vue 3 adapter for the Chronaxis timeline engine.",
+  "description": "Vue 3 timeline component for resource bookings, project releases, and deployments.",
   "keywords": ["timeline", "typescript", "visualization", "scheduler", "vue"],
   "repository": {
     "type": "git",
     "url": "git+https://github.com/avalexandrov/chronaxis.git",
     "directory": "packages/vue"
   },
-  "homepage": "https://github.com/avalexandrov/chronaxis#readme",
+  "homepage": "https://avalexandrov.github.io/chronaxis/guide/vue/",
   "bugs": "https://github.com/avalexandrov/chronaxis/issues",
   "license": "MIT",
   "type": "module",

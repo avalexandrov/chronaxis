@@ -2,19 +2,19 @@ import { createTimeline, type TimelineInstance, type TimelineItemSnapshot } from
 import '@chronaxis/browser/styles.css';
 import './site.css';
 import { examples, project, type Entry, type Example } from './data';
+import { repo, siteShell } from './shell';
 
 const app = document.querySelector<HTMLElement>('#app');
 if (!app) throw new Error('Site root missing');
 const path = app.dataset.page ?? 'index.html';
 const base = import.meta.env.BASE_URL;
 const href = (path: string) => `${base}${path}`;
-const repo = 'https://github.com/avalexandrov/chronaxis';
 const source = (path: string) => `${repo}/blob/main/${path}`;
 const packageDocs = (name: string) => source(`packages/${name}/README.md`);
 const link = (path: string, label: string, className = '') => `<a class="${className}" href="${href(path)}">${label}</a>`;
 
 function shell(content: string): void {
-  app!.innerHTML = `<a class="skip-link" href="#main">Skip to content</a><header class="site-header"><div class="container nav-inner">${link('', '<span class="brand-mark">◈</span> Chronaxis', 'brand')}<nav aria-label="Main navigation">${link('guide/vanilla/', 'Guide')}${link('examples/project-release/', 'Examples')}${link('performance/', 'Performance')}<a href="${repo}">GitHub ↗</a><a href="https://www.npmjs.com/package/@chronaxis/browser">npm ↗</a></nav></div></header><main id="main">${content}</main><footer class="footer"><div class="container"><strong>Chronaxis</strong><span>Framework-agnostic timelines for the web.</span><a href="${repo}">Source on GitHub ↗</a></div></footer>`;
+  app!.innerHTML = siteShell(content, base);
 }
 function toolbar(id: string, update = false): string {
   return `<div class="toolbar" aria-label="Timeline controls" data-toolbar="${id}"><button type="button" data-action="fit">Fit</button><button type="button" data-action="zoom-in" aria-label="Zoom in">＋</button><button type="button" data-action="zoom-out" aria-label="Zoom out">−</button><button type="button" data-action="reset">Reset</button>${update ? '<button type="button" data-action="update">Simulate update</button>' : ''}</div>`;
@@ -89,10 +89,10 @@ function mountTimeline(example: Example, hostId: string, detailId?: string): Tim
 function card(example: Example): string {
   return `<a class="example-card" href="${href(`examples/${example.slug}/`)}"><span class="card-icon" aria-hidden="true">${{ 'project-release': '▥', deployment: '↗', booking: '▦', history: '◷' }[example.slug]}</span><span class="eyebrow">${example.eyebrow}</span><h3>${example.title}</h3><p>${example.description}</p><span class="card-link">Open live example →</span></a>`;
 }
-const snippets = {
-  vanilla: `import { createTimeline } from '@chronaxis/browser';\nimport '@chronaxis/browser/styles.css';\n\ncreateTimeline(container, {\n  rows, items, range,\n  overlap: { mode: 'stack' },\n});`,
-  react: `import { Timeline } from '@chronaxis/react';\nimport '@chronaxis/browser/styles.css';\n\n<Timeline\n  rows={rows}\n  items={items}\n  initialRange={range}\n  overlap={{ mode: 'stack' }}\n  style={{ height: 400 }}\n/>`,
-  vue: `<script setup lang="ts">\nimport { Timeline } from '@chronaxis/vue';\nimport '@chronaxis/browser/styles.css';\n</script>\n\n<template>\n  <Timeline\n    :rows="rows"\n    :items="items"\n    :initial-range="range"\n    :overlap="{ mode: 'stack' }"\n    style="height: 400px"\n  />\n</template>`,
+const integration = {
+  vanilla: 'Mount with <code>createTimeline(host, options)</code> and set the opening viewport with <code>range</code>.',
+  react: 'Render <code>Timeline</code>, set <code>initialRange</code>, and use its forwarded ref for viewport commands.',
+  vue: 'Render <code>Timeline</code>, set <code>:initial-range</code>, and use the instance exposed by its template ref.',
 };
 const install = {
   vanilla: 'npm install @chronaxis/browser',
@@ -104,11 +104,8 @@ function code(text: string): string {
   const escaped = text.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
   return `<pre><code>${escaped}</code></pre>`;
 }
-function guideLinks(): string {
-  return `<div class="guide-links">${(['vanilla','react','vue'] as const).map((key) => link(`guide/${key}/`, name[key])).join('')}</div>`;
-}
 function quickStart(): string {
-  return `<section class="section" id="guide"><div class="container"><div class="section-heading"><span class="eyebrow">Integrate</span><h2>Use Chronaxis your way</h2><p>One browser timeline, with thin adapters when your application needs them.</p></div><div class="quickstart"><div class="tab-list" role="tablist" aria-label="Framework code examples">${(['vanilla','react','vue'] as const).map((key, i) => `<button id="tab-${key}" role="tab" aria-controls="panel-${key}" aria-selected="${i === 0}" tabindex="${i === 0 ? 0 : -1}" data-tab="${key}">${name[key]}</button>`).join('')}</div>${(['vanilla','react','vue'] as const).map((key, i) => `<div id="panel-${key}" class="tab-panel" role="tabpanel" aria-labelledby="tab-${key}" ${i ? 'hidden' : ''}>${code(install[key])}${code(snippets[key])}<div class="panel-links">${link(`guide/${key}/`, `Read ${name[key]} guide →`)}<a href="${packageDocs(key === 'vanilla' ? 'browser' : key)}">Package API and README ↗</a>${link(`try/${key}/`, `Try ${name[key]} live ↗`)}</div></div>`).join('')}</div></div></section>`;
+  return `<section class="section" id="guide"><div class="container"><div class="section-heading"><span class="eyebrow">Integrate</span><h2>Use Chronaxis your way</h2><p>One browser timeline, with thin adapters when your application needs them.</p></div><div class="quickstart"><div class="tab-list" role="tablist" aria-label="Framework integrations">${(['vanilla','react','vue'] as const).map((key, i) => `<button id="tab-${key}" role="tab" aria-controls="panel-${key}" aria-selected="${i === 0}" tabindex="${i === 0 ? 0 : -1}" data-tab="${key}">${name[key]}</button>`).join('')}</div>${(['vanilla','react','vue'] as const).map((key, i) => `<div id="panel-${key}" class="tab-panel" role="tabpanel" aria-labelledby="tab-${key}" ${i ? 'hidden' : ''}>${code(install[key])}<p>${integration[key]}</p><div class="panel-links">${link(`guide/${key}/`, `Read ${name[key]} guide →`)}<a href="${packageDocs(key === 'vanilla' ? 'browser' : key)}">Package API and README ↗</a>${link(`try/${key}/`, `Try ${name[key]} live ↗`)}</div></div>`).join('')}</div></div></section>`;
 }
 function initTabs(): void {
   const tabs = [...document.querySelectorAll<HTMLButtonElement>('[role="tab"]')];
@@ -138,13 +135,9 @@ function examplePage(example: Example): void {
   shell(`<section class="page-top"><div class="container"><a class="back" href="${href('')}#examples">← All examples</a><span class="eyebrow">${example.eyebrow}</span><h1>${example.title}</h1><p>${example.description}</p></div></section><section class="container example-body"><div class="example-layout"><div class="demo-frame"><div class="demo-heading"><div><span class="eyebrow">Live browser API example</span><h2>${example.title}</h2></div>${toolbar('example-timeline', Boolean(example.update))}</div><div id="example-timeline" class="timeline-host example-timeline example-timeline--${example.slug}" aria-label="${example.title} timeline"></div><p class="instruction">Drag to pan · Ctrl/Cmd + wheel to zoom · Click an item to select</p></div><aside class="example-aside"><span class="eyebrow">Selected item</span><div id="example-detail" class="selection-detail" aria-live="polite">Select an item to see its details.</div><h2>What this shows</h2><p>${example.lesson}</p><a href="${source('site/src/data.ts')}">View dataset source ↗</a><a href="${source('site/src/main.ts')}">View timeline source ↗</a></aside></div><div class="next-examples"><h2>Explore another time scale</h2><div class="mini-links">${examples.filter((item) => item !== example).map((item) => link(`examples/${item.slug}/`, `${item.title} →`)).join('')}</div></div></section>`);
   mountTimeline(example, 'example-timeline', 'example-detail');
 }
-function guidePage(key: keyof typeof snippets): void {
-  shell(`<section class="page-top"><div class="container"><span class="eyebrow">Integration guide</span><h1>${name[key]}</h1><p>${key === 'vanilla' ? 'Use the imperative browser API directly from TypeScript or JavaScript.' : `Use the ${name[key]} adapter over the same browser timeline.`}</p></div></section><section class="container guide-body"><div class="guide-main"><h2>Install</h2>${code(install[key])}<h2>Mount a timeline</h2><p>Supply rows, items, a visible range, and optional overlap stacking. Give the host a useful height.</p>${code(snippets[key])}<p>Pan by dragging, zoom with Ctrl/Cmd + wheel, and select items by pointer or keyboard.</p><div class="panel-links"><a href="${packageDocs(key === 'vanilla' ? 'browser' : key)}">Read package API and README ↗</a><a href="${source(`examples/${key}/src/${key === 'vue' ? 'App.vue' : key === 'react' ? 'main.tsx' : 'main.ts'}`)}">View live example source ↗</a>${link(`try/${key}/`, `Try ${name[key]} live ↗`)}</div><h2>Compare integrations</h2>${guideLinks()}</div><aside class="guide-aside"><span class="eyebrow">Architecture</span><p><code>@chronaxis/core</code> handles time and layout. <code>@chronaxis/browser</code> handles DOM rendering and interaction. Framework adapters mount that instance.</p><a href="${packageDocs('core')}">Core package docs ↗</a></aside></section>`);
-}
 function performancePage(): void {
   shell(`<section class="page-top"><div class="container"><span class="eyebrow">Performance</span><h1>Measured, with context.</h1><p>Chronaxis has been profiled in production Vite builds with deterministic synthetic datasets and browser timing.</p></div></section><section class="container performance-body"><div class="stats"><div><strong>10,000</strong><span>items tested</span></div><div><strong>1,000</strong><span>rows tested</span></div><div><strong>881</strong><span>visible items in the 10,000-item moderate-overlap case</span></div></div><div class="prose"><h2>What the renderer does</h2><p>Horizontal culling creates item DOM for the visible time window. Keyed row and item nodes are reused as the viewport changes, while changed custom content is rebuilt only where needed. Stack layout has also been profiled across low, moderate, and heavy overlap.</p><p>In the report’s 10,000-item moderate-overlap rich-content case, both overlay and stack rendered 881 visible items. Median operation-to-paint pan times in that measured Chromium environment were 32.6 ms and 31.7 ms respectively. These are benchmark observations, not device-wide frame-rate guarantees.</p><p>Canvas rendering and row virtualization were not justified by the measured workloads. Performance still depends on visible content, custom DOM complexity, and the device.</p><a class="button primary" href="${source('docs/performance-phase-6.md')}">Read methodology and full results ↗</a><p><a href="${source('examples/performance/src/main.ts')}">View performance harness source ↗</a></p></div></section>`);
 }
 if (path === 'index.html') home();
 else if (path.startsWith('examples/')) examplePage(examples.find((example) => path.includes(`/${example.slug}/`)) ?? project);
-else if (path.startsWith('guide/')) guidePage((path.split('/')[1] as keyof typeof snippets) ?? 'vanilla');
 else performancePage();

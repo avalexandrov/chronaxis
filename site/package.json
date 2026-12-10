@@ -9,5 +9,10 @@
     "preview": "vite preview --host 127.0.0.1",
     "typecheck": "tsc -p tsconfig.json --noEmit"
   },
-  "dependencies": { "@chronaxis/browser": "0.3.0" }
+  "dependencies": {
+    "@chronaxis/browser": "0.3.0"
+  },
+  "devDependencies": {
+    "marked": "^17.0.6"
+  }
 }
