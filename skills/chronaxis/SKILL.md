@@ -5,7 +5,7 @@ description: Integrate or troubleshoot Chronaxis interactive timelines in Vanill
 
 # Chronaxis integration
 
-Check the app's package manifest or lockfile for the installed Chronaxis version. The current quickstarts target `0.3.0`. For another release, open the matching package README from the [release documentation](https://avalexandrov.github.io/chronaxis/guide/versions.md).
+Check the app's package manifest or lockfile for the installed Chronaxis version. The current quickstarts target `0.3.1`. For another release, open the matching package README from the [release documentation](https://avalexandrov.github.io/chronaxis/guide/versions.md).
 
 | Application | Package and guide |
 | --- | --- |

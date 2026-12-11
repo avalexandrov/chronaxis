@@ -2,12 +2,21 @@
 
 All notable user-facing changes to Chronaxis are documented here.
 
-## Unreleased
+## 0.3.1
+
+### Fixed
+
+- Preserve the default browser stylesheet in tree-shaken production bundles that import from `@chronaxis/browser`.
+
+### Documentation
 
 - Complete Vanilla TypeScript, React, and Vue quickstarts verified against packed packages in CI.
 - Static HTML and Markdown guides, a package and API reference, a release archive, and a plain-text documentation index.
 - A Chronaxis integration skill for coding agents and package homepage links to the matching guides.
-- The default browser entry keeps its stylesheet when bundlers tree-shake production builds.
+
+### Packages
+
+- Coordinated `0.3.1` versions for `@chronaxis/core`, `@chronaxis/browser`, `@chronaxis/react`, and `@chronaxis/vue`.
 
 ## 0.3.0
 

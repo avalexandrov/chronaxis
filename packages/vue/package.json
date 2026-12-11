@@ -1,6 +1,6 @@
 {
   "name": "@chronaxis/vue",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "Vue 3 timeline component for resource bookings, project releases, and deployments.",
   "keywords": ["timeline", "typescript", "visualization", "scheduler", "vue"],
   "repository": {
@@ -29,7 +29,7 @@
     "typecheck": "vue-tsc -p tsconfig.json --noEmit && vue-tsc -p tsconfig.type-tests.json --noEmit"
   },
   "dependencies": {
-    "@chronaxis/browser": "0.3.0"
+    "@chronaxis/browser": "0.3.1"
   },
   "peerDependencies": {
     "vue": "^3.5.0"

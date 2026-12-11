@@ -1,6 +1,6 @@
 {
   "name": "@chronaxis/core",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "DOM-free TypeScript timeline layout, time normalization, and viewport math.",
   "keywords": ["timeline", "typescript", "visualization", "scheduler"],
   "repository": {
