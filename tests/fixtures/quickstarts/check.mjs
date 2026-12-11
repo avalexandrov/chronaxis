@@ -15,6 +15,7 @@ const frameworks = {
   react: { packages: ['core', 'browser', 'react'], tooling: ['react', 'react-dom', '@types/react', '@types/react-dom'], compiler: 'tsc' },
   vue: { packages: ['core', 'browser', 'vue'], tooling: ['vue', 'vue-tsc', '@vitejs/plugin-vue'], compiler: 'vue-tsc' },
 };
+const browserEntryCheck = 'vanilla-entry-styles';
 
 function buildConsumer(framework, config, scratch, tarballs) {
   const project = join(scratch, framework);
@@ -53,8 +54,21 @@ function buildConsumer(framework, config, scratch, tarballs) {
     assert(installed.startsWith(`${realpathSync(project)}${sep}node_modules${sep}`), `Expected a packed ${name} install in ${project}`);
   }
   execFileSync(process.execPath, [join(project, 'node_modules', '.bin', config.compiler), '--noEmit'], options);
-  execFileSync(process.execPath, [join(project, 'node_modules', '.bin', 'vite'), 'build', '--base', './'], options);
-  renameSync(join(project, 'dist'), join(scratch, 'built', framework));
+
+  function build(name) {
+    execFileSync(process.execPath, [join(project, 'node_modules', '.bin', 'vite'), 'build', '--base', './'], options);
+    renameSync(join(project, 'dist'), join(scratch, 'built', name));
+  }
+
+  build(framework);
+  if (framework === 'vanilla') {
+    const entry = join(project, 'src', 'main.ts');
+    const original = readFileSync(entry, 'utf8');
+    const browserEntryOnly = original.replace(/^import ['"]@chronaxis\/browser\/styles\.css['"];?[ \t]*\r?\n/m, '');
+    assert.notEqual(browserEntryOnly, original, 'Vanilla quickstart must import the stylesheet explicitly');
+    writeFileSync(entry, browserEntryOnly);
+    build(browserEntryCheck);
+  }
 }
 
 async function checkBrowser(scratch) {
@@ -63,7 +77,7 @@ async function checkBrowser(scratch) {
     const browser = await chromium.launch();
     try {
       const { port } = server.httpServer.address();
-      for (const framework of Object.keys(frameworks)) {
+      for (const framework of [...Object.keys(frameworks), browserEntryCheck]) {
         const page = await browser.newPage();
         try {
           await page.goto(`http://127.0.0.1:${port}/${framework}/`);

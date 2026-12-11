@@ -48,3 +48,11 @@ Events use Vue names: `@range-change`, `@item-click`, and `@selection-change`. T
 `renderItem`, `renderRowLabel`, `formatTick`, `getItemClassName`, and `getRowClassName` are the browser's low-level DOM callbacks. They accept and return browser values, not Vue VNodes or slots. Changed callback props are forwarded through stable functions and trigger `setData()` to refresh cached content. There is no per-item Vue component mounting in this adapter.
 
 Importing the package in Node is safe; rendering a Chronaxis timeline on the server is not supported. The browser instance is created after the host element mounts.
+
+## Coding agents
+
+Install the Chronaxis skill in your project for package selection and integration examples.
+
+```sh
+npx skills add avalexandrov/chronaxis --skill chronaxis
+```

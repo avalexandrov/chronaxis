@@ -8,7 +8,11 @@ Chronaxis is a TypeScript library for interactive timeline and chart-style inter
 
 [Package and API reference](docs/guides/api.md) · [Release documentation](docs/guides/versions.md) · [Plain-text documentation index](https://avalexandrov.github.io/chronaxis/llms.txt)
 
-Coding agents can use the [Chronaxis integration skill](skills/chronaxis/SKILL.md) for package selection and framework-specific setup.
+Install the [Chronaxis integration skill](skills/chronaxis/SKILL.md) in your project to give coding agents package selection and setup instructions.
+
+```sh
+npx skills add avalexandrov/chronaxis --skill chronaxis
+```
 
 [![npm version](https://img.shields.io/npm/v/%40chronaxis%2Fbrowser.svg)](https://www.npmjs.com/package/@chronaxis/browser)
 [![weekly downloads](https://img.shields.io/npm/dw/%40chronaxis%2Fbrowser.svg)](https://www.npmjs.com/package/@chronaxis/browser)
