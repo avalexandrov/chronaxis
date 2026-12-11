@@ -7,6 +7,7 @@ All notable user-facing changes to Chronaxis are documented here.
 - Complete Vanilla TypeScript, React, and Vue quickstarts verified against packed packages in CI.
 - Static HTML and Markdown guides, a package and API reference, a release archive, and a plain-text documentation index.
 - A Chronaxis integration skill for coding agents and package homepage links to the matching guides.
+- The default browser entry keeps its stylesheet when bundlers tree-shake production builds.
 
 ## 0.3.0
 

@@ -16,3 +16,11 @@ const scene = layoutTimeline({
 ```
 
 `overlap` defaults to overlay behavior. With `mode: 'stack'`, the core assigns deterministic, per-row temporal lanes before viewport culling and expands rows as needed; touching ranged intervals may reuse a lane. The package is ESM-only, has no runtime dependencies, and does not reference browser or framework APIs. See the [repository README](https://github.com/avalexandrov/chronaxis#readme) for the complete package overview.
+
+## Coding agents
+
+Install the Chronaxis skill in your project for package selection and integration examples.
+
+```sh
+npx skills add avalexandrov/chronaxis --skill chronaxis
+```

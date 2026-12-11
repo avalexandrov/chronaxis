@@ -2,6 +2,7 @@ import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 
 const origin = `http://127.0.0.1:4176${(process.env.SITE_BASE ?? '/').replace(/\/$/, '')}`;
+const skillInstall = 'npx skills add avalexandrov/chronaxis --skill chronaxis';
 
 test.describe('static discovery site', () => {
   test('home hero, keyboard selection, framework tabs, and live demos', async ({ page }) => {
@@ -10,6 +11,7 @@ test.describe('static discovery site', () => {
     page.on('console', (message) => { if (message.type() === 'error') errors.push(message.text()); });
     await page.goto(`${origin}/`);
     await expect(page.getByRole('heading', { name: 'Framework-agnostic timelines for the web.' })).toBeVisible();
+    await expect(page.getByRole('region', { name: 'Install the Chronaxis skill' }).locator('code')).toHaveText(skillInstall);
     const hero = page.getByLabel('Product launch timeline');
     const item = hero.getByRole('button', { name: 'Release scope' });
     await expect(item).toBeVisible();
@@ -96,6 +98,13 @@ test.describe('static discovery site', () => {
 
 test.describe('documentation without JavaScript', () => {
   test.use({ javaScriptEnabled: false });
+
+  test('home exposes the skill install command', async ({ page }) => {
+    await page.goto(`${origin}/`);
+    const command = page.getByRole('region', { name: 'Install the Chronaxis skill' }).locator('code');
+    await expect(command).toBeVisible();
+    await expect(command).toHaveText(skillInstall);
+  });
 
   for (const [slug, command, entryPoint] of [
     ['vanilla', 'npm install @chronaxis/browser', 'createTimeline'],
