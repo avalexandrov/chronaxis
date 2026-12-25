@@ -9,17 +9,21 @@
     "site"
   ],
   "scripts": {
-    "build:packages": "npm run build -w @chronaxis/core && npm run build -w @chronaxis/browser && npm run build -w @chronaxis/react && npm run build -w @chronaxis/vue",
-    "build": "npm run build:packages && npm run build -w @chronaxis/vanilla-example && npm run build -w @chronaxis/performance-example && npm run build -w @chronaxis/react-example && npm run build -w @chronaxis/vue-example && npm run build -w @chronaxis/site && node site/copy-demos.mjs",
+    "build:packages": "npm run build -w @chronaxis/core && npm run build -w @chronaxis/browser && npm run build -w @chronaxis/react && npm run build -w @chronaxis/vue && npm run build -w @chronaxis/angular && npm run build -w @chronaxis/svelte && npm run build -w @chronaxis/solid",
+    "build": "npm run build:packages && npm run build -w @chronaxis/vanilla-example && npm run build -w @chronaxis/performance-example && npm run build -w @chronaxis/react-example && npm run build -w @chronaxis/vue-example && npm run build -w @chronaxis/angular-example && npm run build -w @chronaxis/svelte-example && npm run build -w @chronaxis/solid-example && npm run build -w @chronaxis/site && node site/copy-demos.mjs",
     "dev": "npm run build -w @chronaxis/core && npm run build -w @chronaxis/browser && npm run dev -w @chronaxis/vanilla-example",
     "dev:react": "npm run build -w @chronaxis/core && npm run build -w @chronaxis/browser && npm run build -w @chronaxis/react && npm run dev -w @chronaxis/react-example",
     "dev:vue": "npm run build -w @chronaxis/core && npm run build -w @chronaxis/browser && npm run build -w @chronaxis/vue && npm run dev -w @chronaxis/vue-example",
-    "test": "npm run build:packages && npm run test -w @chronaxis/core && npm run test -w @chronaxis/browser && npm run test -w @chronaxis/react && npm run test -w @chronaxis/vue",
+    "dev:angular": "npm run build -w @chronaxis/core && npm run build -w @chronaxis/browser && npm run build -w @chronaxis/angular && npm run dev -w @chronaxis/angular-example",
+    "dev:svelte": "npm run build -w @chronaxis/core && npm run build -w @chronaxis/browser && npm run build -w @chronaxis/svelte && npm run dev -w @chronaxis/svelte-example",
+    "dev:solid": "npm run build -w @chronaxis/core && npm run build -w @chronaxis/browser && npm run build -w @chronaxis/solid && npm run dev -w @chronaxis/solid-example",
+    "test": "npm run build:packages && npm run test -w @chronaxis/core && npm run test -w @chronaxis/browser && npm run test -w @chronaxis/react && npm run test -w @chronaxis/vue && npm run test -w @chronaxis/angular && npm run test -w @chronaxis/svelte && npm run test -w @chronaxis/solid",
     "test:browser": "playwright test",
+    "test:angular-compat": "node tests/fixtures/quickstarts/check.mjs --angular-compat --browser",
     "test:quickstarts": "node tests/fixtures/quickstarts/check.mjs",
-    "typecheck": "npm run build:packages && npm run typecheck -w @chronaxis/vue && npm run typecheck -w @chronaxis/vanilla-example && npm run typecheck -w @chronaxis/performance-example && npm run typecheck -w @chronaxis/react-example && npm run typecheck -w @chronaxis/vue-example && npm run typecheck -w @chronaxis/site",
+    "typecheck": "npm run build:packages && npm run typecheck -w @chronaxis/vue && npm run typecheck -w @chronaxis/angular && npm run typecheck -w @chronaxis/svelte && npm run typecheck -w @chronaxis/solid && npm run typecheck -w @chronaxis/vanilla-example && npm run typecheck -w @chronaxis/performance-example && npm run typecheck -w @chronaxis/react-example && npm run typecheck -w @chronaxis/vue-example && npm run typecheck -w @chronaxis/angular-example && npm run typecheck -w @chronaxis/svelte-example && npm run typecheck -w @chronaxis/solid-example && npm run typecheck -w @chronaxis/site",
     "perf": "npm run build -w @chronaxis/core && npm run build -w @chronaxis/browser && npm run build -w @chronaxis/performance-example && npm run preview -w @chronaxis/performance-example",
-    "build:site": "npm run build:packages && npm run build -w @chronaxis/vanilla-example && npm run build -w @chronaxis/react-example && npm run build -w @chronaxis/vue-example && npm run build -w @chronaxis/site && node site/copy-demos.mjs"
+    "build:site": "npm run build:packages && npm run build -w @chronaxis/vanilla-example && npm run build -w @chronaxis/react-example && npm run build -w @chronaxis/vue-example && npm run build -w @chronaxis/angular-example && npm run build -w @chronaxis/svelte-example && npm run build -w @chronaxis/solid-example && npm run build -w @chronaxis/site && node site/copy-demos.mjs"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.13.0",

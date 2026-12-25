@@ -1,0 +1,43 @@
+<main>
+  <header>
+    <div class="brand"><span aria-hidden="true"></span>Chronaxis in Angular</div>
+    <span>Angular 21 preview</span>
+  </header>
+  <h1>Release schedule</h1>
+  <p>March 2026 · Select a task to see its owner. Drag the schedule to pan.</p>
+  <section aria-label="Project schedule">
+    <div class="toolbar">
+      <strong>{{ dates() }}</strong>
+      <div class="controls">
+        <button [disabled]="!visible()" (click)="timeline()?.instance?.zoomOut()">Zoom out</button>
+        <button [disabled]="!visible()" (click)="timeline()?.instance?.zoomIn()">Zoom in</button>
+        <button [disabled]="!visible()" (click)="timeline()?.instance?.fit()">Fit</button>
+      </div>
+    </div>
+    @if (visible()) {
+      <chronaxis-timeline role="region" aria-label="Angular project timeline"
+        [rows]="data().rows" [items]="data().items" [initialRange]="initialRange"
+        [overlap]="{ mode: 'stack' }" [getItemClassName]="itemClass" [renderItem]="renderTask"
+        [defaultRowHeight]="66" [rowLabelWidth]="128" [itemHeight]="32"
+        (rangeChange)="range.set($event.range)" (selectionChange)="selected.set($event.selectedItem)" />
+      <div class="details">
+        <span role="status">
+          @if (selected(); as task) {
+            <strong>{{ task.label }}</strong> · Owner: {{ task.data?.owner }}
+          } @else {
+            No task selected
+          }
+        </span>
+        @if (selected()) {
+          <button (click)="timeline()?.instance?.clearSelection()">Clear selection</button>
+        }
+      </div>
+    } @else {
+      <p class="empty">The timeline is hidden. Show it to restart with the full month.</p>
+    }
+  </section>
+  <footer>
+    <button class="primary" (click)="launch.set(!launch())">{{ launch() ? 'Remove launch' : 'Add launch' }}</button>
+    <button (click)="toggleTimeline()">{{ visible() ? 'Hide timeline' : 'Show timeline' }}</button>
+  </footer>
+</main>

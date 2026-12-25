@@ -1,0 +1,4 @@
+{
+  "lib": { "entryFile": "src/index.ts" },
+  "allowedNonPeerDependencies": ["^@chronaxis/browser$"]
+}

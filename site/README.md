@@ -2,7 +2,7 @@
 
 Live site: https://avalexandrov.github.io/chronaxis/
 
-A small static Vite multipage site. The homepage and four use-case pages use only the public `@chronaxis/browser` API. The Vanilla, React, and Vue live demos are the existing apps in `examples/`; the build copies their output into `site/dist/try/`.
+A small static Vite multipage site. The homepage and four use-case pages use only the public `@chronaxis/browser` API. The Vanilla, React, Vue, Angular, Svelte, and Solid live demos are the existing apps in `examples/`; the build copies their output into `site/dist/try/`.
 
 ## Build
 
@@ -30,6 +30,9 @@ The quickstarts use Markdown fences labeled `file=...` for the consumer files. T
 ```sh
 npm run build:packages
 npm run test:quickstarts -- --browser
+npm run test:quickstarts -- --browser --svelte-min
+npm run test:quickstarts -- --browser --solid-min
+npm run test:angular-compat
 SITE_BASE=/chronaxis/ npm run build:site
 SITE_BASE=/chronaxis/ npm run test:browser -- tests/browser/site.smoke.spec.ts --project=chromium
 ```

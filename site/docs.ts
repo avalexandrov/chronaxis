@@ -8,6 +8,9 @@ const guides = {
   vanilla: 'Vanilla TypeScript quickstart',
   react: 'React quickstart',
   vue: 'Vue quickstart',
+  angular: 'Angular quickstart (preview)',
+  svelte: 'Svelte quickstart (preview)',
+  solid: 'Solid quickstart (preview)',
   api: 'Package and API reference',
   versions: 'Release documentation',
 };
@@ -21,7 +24,7 @@ function readGuide(slug: string): string {
 
 const index = `# Chronaxis
 
-> Chronaxis is an ESM TypeScript library for interactive deployment, project release, resource booking, and event timelines. Use it with Vanilla TypeScript, React, or Vue.
+> Chronaxis is an ESM TypeScript library for interactive deployment, project release, resource booking, and event timelines. Use it with Vanilla TypeScript, React, Vue, or the preview adapters for Angular, Svelte, and Solid.
 
 ## Guides and API
 
@@ -55,7 +58,7 @@ export function staticDocs(): Plugin {
       });
       const nav = Object.entries(guides).map(([key, name]) =>
         `<a href="${base}guide/${key}/"${slug === key ? ' aria-current="page"' : ''}>${name}</a>`).join('\n');
-      const demo = ['vanilla', 'react', 'vue'].includes(slug)
+      const demo = ['vanilla', 'react', 'vue', 'angular', 'svelte', 'solid'].includes(slug)
         ? `<a href="${base}try/${slug}/">Try the live demo</a>` : '';
       const content = `<div class="container guide-body">
   <article class="guide-main prose">${body}</article>

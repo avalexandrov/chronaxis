@@ -24,6 +24,9 @@ jobs:
       - run: git diff --check
       - run: npx playwright install --with-deps chromium firefox webkit
       - run: npm run test:quickstarts -- --browser
+      - run: npm run test:quickstarts -- --browser --svelte-min
+      - run: npm run test:quickstarts -- --browser --solid-min
+      - run: npm run test:angular-compat
       - run: npm run test:browser
       - run: SITE_BASE=/chronaxis/ npm run build:site
       - run: SITE_BASE=/chronaxis/ npm run test:browser -- tests/browser/site.smoke.spec.ts --project=chromium
