@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "cli": { "analytics": false },
+  "projects": {
+    "demo": {
+      "projectType": "application",
+      "root": "",
+      "sourceRoot": "src",
+      "architect": {
+        "build": {
+          "builder": "@angular/build:application",
+          "options": {
+            "outputPath": { "base": "dist", "browser": "" },
+            "index": "index.html",
+            "browser": "src/main.ts",
+            "styles": ["src/styles.css"],
+            "tsConfig": "tsconfig.json",
+            "baseHref": "./"
+          }
+        },
+        "serve": {
+          "builder": "@angular/build:dev-server",
+          "options": { "buildTarget": "demo:build" }
+        }
+      }
+    }
+  }
+}

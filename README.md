@@ -21,7 +21,7 @@ npx skills add avalexandrov/chronaxis --skill chronaxis
 
 ## Interactive site
 
-The public-facing site source is in [`site/`](site/). Build all static pages and the existing Vanilla, React, and Vue live demos with `npm run build:site` (also included in `npm run build`); the deployable output is `site/dist/`. Set `SITE_BASE=/chronaxis/` when building for a repository subpath. The site is published at [avalexandrov.github.io/chronaxis](https://avalexandrov.github.io/chronaxis/).
+The public-facing site source is in [`site/`](site/). Build all static pages and the existing Vanilla, React, Vue, Angular, Svelte, and Solid live demos with `npm run build:site` (also included in `npm run build`); the deployable output is `site/dist/`. Set `SITE_BASE=/chronaxis/` when building for a repository subpath. The site is published at [avalexandrov.github.io/chronaxis](https://avalexandrov.github.io/chronaxis/).
 
 ## Why Chronaxis?
 
@@ -29,6 +29,9 @@ The public-facing site source is in [`site/`](site/). Build all static pages and
 - **A real browser API.** Use `@chronaxis/browser` directly from vanilla TypeScript or JavaScript; React is optional.
 - **A thin React adapter.** `@chronaxis/react` manages the same browser timeline instance instead of maintaining a separate implementation.
 - **A thin Vue adapter.** `@chronaxis/vue` mounts that same instance and synchronizes changed collections through `setData()`.
+- **Angular 21 and 22 preview.** The [standalone component](docs/guides/angular.md) is available from a local package build.
+- **Svelte 5 preview.** The [Svelte component](docs/guides/svelte.md) exposes the browser instance through `bind:this` and `getInstance()`.
+- **Solid 1.9 preview.** The [Solid component](docs/guides/solid.md) supports batched signal updates and a typed callback ref.
 - **Interactive and accessible by default.** Pan, zoom, selection, keyboard activation, typed events, and focus handling are built in.
 - **Customizable without giving up structure.** Customize item content, row labels, classes, tick formatting, and visual variables while Chronaxis retains geometry, interaction, and accessibility ownership.
 - **Built with large timelines in mind.** Horizontal culling and keyed DOM reuse are part of the renderer, and the development harness profiles datasets of up to 10,000 items.
@@ -240,6 +243,6 @@ npm run test:browser
 npm run test:quickstarts -- --browser
 ```
 
-Use `npm run dev` for the vanilla example, `npm run dev:react` for React, and `npm run perf` for the developer benchmark. The [Phase 8 API inventory](docs/api-audit-phase-8.md) records the reviewed public surface.
+Use `npm run dev` for the vanilla example, `npm run dev:react` for React, `npm run dev:vue` for Vue, `npm run dev:angular` for the Angular preview, `npm run dev:svelte` for the Svelte preview, `npm run dev:solid` for the Solid preview, and `npm run perf` for the developer benchmark. The [Phase 8 API inventory](docs/api-audit-phase-8.md) records the reviewed public surface.
 
 Chronaxis is available under the [MIT License](LICENSE). See the [changelog](CHANGELOG.md) for release history.

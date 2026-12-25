@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "cli": { "analytics": false },
+  "projects": {
+    "quickstart": {
+      "projectType": "application",
+      "root": "",
+      "sourceRoot": "src",
+      "architect": {
+        "build": {
+          "builder": "@angular/build:application",
+          "configurations": {
+            "hydration": {
+              "browser": "hydration/main.ts",
+              "server": "hydration/main.server.ts",
+              "tsConfig": "hydration/tsconfig.json",
+              "outputMode": "static",
+              "optimization": false,
+              "baseHref": "/hydration/"
+            }
+          },
+          "options": {
+            "outputPath": "dist",
+            "index": "index.html",
+            "browser": "src/main.ts",
+            "styles": ["src/styles.css"],
+            "tsConfig": "tsconfig.json",
+            "baseHref": "./"
+          }
+        }
+      }
+    }
+  }
+}

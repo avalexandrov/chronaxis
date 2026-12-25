@@ -8,8 +8,11 @@ Chronaxis renders interactive timelines for project releases, deployments, resou
 | `@chronaxis/browser` | Imperative mounting and navigation in a modern browser |
 | `@chronaxis/react` | A React 18.2–19 client component and an imperative ref |
 | `@chronaxis/vue` | A Vue `^3.5.0` client component and an exposed browser instance |
+| `@chronaxis/angular` (preview) | A standalone Angular 21 or 22 component with typed outputs and an exposed browser instance |
+| `@chronaxis/svelte` (preview) | A Svelte 5 component with callback props and a `bind:this` handle |
+| `@chronaxis/solid` (preview) | A Solid `^1.9.0` component with callback props and a nullable instance ref |
 
-[Vanilla TypeScript quickstart](./vanilla.md) · [React quickstart](./react.md) · [Vue quickstart](./vue.md)
+[Vanilla TypeScript quickstart](./vanilla.md) · [React quickstart](./react.md) · [Vue quickstart](./vue.md) · [Angular quickstart](./angular.md) · [Svelte quickstart](./svelte.md) · [Solid quickstart](./solid.md)
 
 ## Rows and items
 
@@ -19,13 +22,13 @@ Use unique nonempty IDs within each collection and give each item an existing `r
 
 Import `@chronaxis/browser/styles.css` once in any application that renders a timeline. Call `createTimeline` in a browser with a mounted `HTMLElement`. Use `@chronaxis/browser/runtime` when the import must evaluate without CSS or DOM globals, such as in Node. Give the host a usable width and an accessible name.
 
-Pass the starting range as `range` to `createTimeline`, `initialRange` to React, or `:initial-range` to Vue. Use `setRange()`, `fit()`, `zoomIn()`, `zoomOut()`, or `scrollTo()` after mount. In React, use the forwarded `TimelineInstance` ref. In Vue, use the template ref's `instance`. The adapters dispose of the instance on unmount. Call `destroy()` yourself for an imperative mount.
+Pass the starting range as `range` to `createTimeline`, `initialRange` to React, Svelte, and Solid, `:initial-range` to Vue, or `[initialRange]` to Angular. Use `setRange()`, `fit()`, `zoomIn()`, `zoomOut()`, or `scrollTo()` after mount. In React, use the forwarded `TimelineInstance` ref. In Vue and Angular, use the template reference's `instance`. In Svelte, call `getInstance()` on the `bind:this` handle. In Solid, pass a callback ref that accepts the instance or null. The adapters dispose of the instance on unmount. Call `destroy()` yourself for an imperative mount.
 
 ## Data updates and events
 
-`setItems()` replaces items and `setRows()` replaces rows. Use `setData({ rows, items })` when both collections change together. Updates preserve the viewport. In React and Vue, pass replacement `rows` and `items` arrays through props. In particular, Vue watches the array references.
+`setItems()` replaces items and `setRows()` replaces rows. Use `setData({ rows, items })` when both collections change together. Updates preserve the viewport. In React, Vue, Svelte, and Solid, pass replacement `rows` and `items` arrays through props. In Angular, bind replacement arrays to `[rows]` and `[items]`.
 
-| Browser event | React prop | Vue event | Payload |
+| Browser event or Angular output | React, Svelte or Solid prop | Vue event | Payload |
 | --- | --- | --- | --- |
 | `itemClick` | `onItemClick` | `@item-click` | Activated `item` from pointer, Enter, or Space |
 | `selectionChange` | `onSelectionChange` | `@selection-change` | `selectedItem` or `null`, plus `source` |

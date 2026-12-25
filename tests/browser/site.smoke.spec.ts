@@ -29,6 +29,21 @@ test.describe('static discovery site', () => {
     await expect(page.getByRole('tabpanel', { name: 'Vue' })).toContainText(':initial-range');
     await page.getByRole('link', { name: 'Try Vue live' }).click();
     await expect(page.getByRole('heading', { name: 'Chronaxis in Vue' })).toBeVisible();
+    await page.goto(`${origin}/`);
+    await page.getByRole('tab', { name: 'Angular' }).click();
+    await page.getByRole('link', { name: 'Try Angular live' }).click();
+    await expect(page.getByRole('heading', { name: 'Release schedule' })).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Design review' })).toBeVisible();
+    await page.goto(`${origin}/`);
+    await page.getByRole('tab', { name: 'Svelte' }).click();
+    await page.getByRole('link', { name: 'Try Svelte live' }).click();
+    await expect(page.getByRole('heading', { name: 'Studio schedule' })).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Guitar' })).toBeVisible();
+    await page.goto(`${origin}/`);
+    await page.getByRole('tab', { name: 'Solid' }).click();
+    await page.getByRole('link', { name: 'Try Solid live' }).click();
+    await expect(page.getByRole('heading', { name: 'Observatory bookings' })).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Vega' })).toBeVisible();
     await page.goto(`${origin}/try/react/`);
     await expect(page.getByRole('heading', { name: 'Chronaxis — React Adapter' })).toBeVisible();
     await page.goto(`${origin}/try/vanilla/`);
@@ -87,7 +102,7 @@ test.describe('static discovery site', () => {
     const text = await index.text();
     expect(text).toContain('# Chronaxis');
     const links = [...text.matchAll(/\]\((guide\/[a-z]+\.md)\)/g)].map(([, path]) => path);
-    expect(links).toEqual(['guide/vanilla.md', 'guide/react.md', 'guide/vue.md', 'guide/api.md', 'guide/versions.md']);
+    expect(links).toEqual(['guide/vanilla.md', 'guide/react.md', 'guide/vue.md', 'guide/angular.md', 'guide/svelte.md', 'guide/solid.md', 'guide/api.md', 'guide/versions.md']);
     for (const link of links) {
       const markdown = await request.get(new URL(link!, index.url()).toString());
       expect(markdown.ok()).toBe(true);
@@ -110,6 +125,9 @@ test.describe('documentation without JavaScript', () => {
     ['vanilla', 'npm install @chronaxis/browser', 'createTimeline'],
     ['react', 'npm install @chronaxis/react @chronaxis/browser', 'createRoot'],
     ['vue', 'npm install @chronaxis/vue @chronaxis/browser vue', 'createApp'],
+    ['angular', 'npm install ./chronaxis-angular', 'bootstrapApplication'],
+    ['svelte', 'npm install ./chronaxis-svelte', 'bind:this'],
+    ['solid', 'npm install ./chronaxis-solid', 'createSignal'],
   ] as const) {
     test(`${slug} shows the installation command and example`, async ({ page }) => {
       await page.goto(`${origin}/guide/${slug}/`);

@@ -1,0 +1,38 @@
+{
+  "name": "@chronaxis/solid",
+  "version": "0.3.1",
+  "description": "Solid timeline component for resource bookings, project releases, and deployments.",
+  "keywords": ["timeline", "typescript", "visualization", "scheduler", "solid-js"],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/avalexandrov/chronaxis.git",
+    "directory": "packages/solid"
+  },
+  "homepage": "https://avalexandrov.github.io/chronaxis/guide/solid/",
+  "bugs": "https://github.com/avalexandrov/chronaxis/issues",
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": false,
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": { "types": "./dist/index.d.ts", "import": "./dist/index.js" }
+  },
+  "files": ["dist"],
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "vitest run",
+    "typecheck": "tsc -p tsconfig.tests.json --noEmit"
+  },
+  "dependencies": {
+    "@chronaxis/browser": "0.3.1"
+  },
+  "peerDependencies": {
+    "solid-js": "^1.9.0"
+  },
+  "devDependencies": {
+    "solid-js": "^1.9.21",
+    "vite-plugin-solid": "^2.11.17"
+  }
+}

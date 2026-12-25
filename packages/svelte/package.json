@@ -1,0 +1,44 @@
+{
+  "name": "@chronaxis/svelte",
+  "version": "0.3.1",
+  "description": "Svelte 5 timeline component for resource bookings, project releases, and deployments.",
+  "keywords": ["timeline", "typescript", "visualization", "scheduler", "svelte"],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/avalexandrov/chronaxis.git",
+    "directory": "packages/svelte"
+  },
+  "homepage": "https://avalexandrov.github.io/chronaxis/guide/svelte/",
+  "bugs": "https://github.com/avalexandrov/chronaxis/issues",
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": false,
+  "svelte": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "svelte": "./dist/index.js",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": ["dist"],
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "build": "svelte-package",
+    "test": "vitest run",
+    "typecheck": "svelte-check --tsconfig ./tsconfig.json"
+  },
+  "dependencies": {
+    "@chronaxis/browser": "0.3.1"
+  },
+  "peerDependencies": {
+    "svelte": "^5.0.0"
+  },
+  "devDependencies": {
+    "@sveltejs/package": "^2.5.8",
+    "@sveltejs/vite-plugin-svelte": "^6.2.4",
+    "svelte": "^5.60.2",
+    "svelte-check": "^4.8.0"
+  }
+}
