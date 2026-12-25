@@ -1,6 +1,6 @@
 {
   "name": "@chronaxis/svelte",
-  "version": "0.3.1",
+  "version": "0.4.0",
   "description": "Svelte 5 timeline component for resource bookings, project releases, and deployments.",
   "keywords": ["timeline", "typescript", "visualization", "scheduler", "svelte"],
   "repository": {
@@ -10,6 +10,7 @@
   },
   "homepage": "https://avalexandrov.github.io/chronaxis/guide/svelte/",
   "bugs": "https://github.com/avalexandrov/chronaxis/issues",
+  "publishConfig": { "access": "public" },
   "license": "MIT",
   "type": "module",
   "sideEffects": false,
@@ -30,7 +31,7 @@
     "typecheck": "svelte-check --tsconfig ./tsconfig.json"
   },
   "dependencies": {
-    "@chronaxis/browser": "0.3.1"
+    "@chronaxis/browser": "0.4.0"
   },
   "peerDependencies": {
     "svelte": "^5.0.0"

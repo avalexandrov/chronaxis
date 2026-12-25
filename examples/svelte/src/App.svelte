@@ -48,7 +48,7 @@
       </svg>
       Chronaxis
     </div>
-    <span>Svelte 5 preview</span>
+    <span>Svelte 5</span>
   </header>
 
   <div class="title">

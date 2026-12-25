@@ -1,6 +1,6 @@
 # Angular, Svelte and Solid adapter plan
 
-The [Angular](guides/angular.md), [Svelte](guides/svelte.md) and [Solid](guides/solid.md) previews are available as local builds. All three have packed consumer, hydration and live demo tests.
+The [Angular](guides/angular.md), [Svelte](guides/svelte.md) and [Solid](guides/solid.md) adapters are included in Chronaxis 0.4.0. All three have packed consumer, hydration and live demo tests.
 
 The workspace builds the Angular adapter with TypeScript 5.9 and tests Angular 22 in separate TypeScript 6 consumers. The Svelte adapter uses the workspace compiler and tests both Svelte 5.0.0 and the locked Svelte 5 version. Solid uses the same approach for 1.9.0 and the locked Solid version. Each package can ship as soon as its own checks pass.
 

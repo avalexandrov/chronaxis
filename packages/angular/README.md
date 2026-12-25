@@ -1,6 +1,10 @@
 # @chronaxis/angular
 
-Standalone Chronaxis adapter for Angular 21 and 22. The supported `@angular/core` peer range is `^21.0.0 || ^22.0.0`. See the [preview quickstart](https://github.com/avalexandrov/chronaxis/blob/main/docs/guides/angular.md) for a complete application. Import `@chronaxis/browser/styles.css` globally.
+```sh
+npm install @chronaxis/angular@0.4.0 @chronaxis/browser@0.4.0
+```
+
+Standalone Chronaxis adapter for Angular 21 and 22. The supported `@angular/core` peer range is `^21.0.0 || ^22.0.0`. See the [Angular quickstart](https://avalexandrov.github.io/chronaxis/guide/angular/) for a complete application. Import `@chronaxis/browser/styles.css` globally.
 
 Import `TimelineComponent` in the parent component and bind `rows`, `items` and `initialRange` on `<chronaxis-timeline>`. The component exposes the browser types, including `TimelineItem<T>`, `TimelineInstance<T>` and typed event payloads, through the package entry point.
 

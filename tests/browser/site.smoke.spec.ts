@@ -125,9 +125,9 @@ test.describe('documentation without JavaScript', () => {
     ['vanilla', 'npm install @chronaxis/browser', 'createTimeline'],
     ['react', 'npm install @chronaxis/react @chronaxis/browser', 'createRoot'],
     ['vue', 'npm install @chronaxis/vue @chronaxis/browser vue', 'createApp'],
-    ['angular', 'npm install ./chronaxis-angular', 'bootstrapApplication'],
-    ['svelte', 'npm install ./chronaxis-svelte', 'bind:this'],
-    ['solid', 'npm install ./chronaxis-solid', 'createSignal'],
+    ['angular', 'npm install @chronaxis/angular@0.4.0 @chronaxis/browser@0.4.0', 'bootstrapApplication'],
+    ['svelte', 'npm install @chronaxis/svelte@0.4.0 @chronaxis/browser@0.4.0', 'bind:this'],
+    ['solid', 'npm install @chronaxis/solid@0.4.0 @chronaxis/browser@0.4.0', 'createSignal'],
   ] as const) {
     test(`${slug} shows the installation command and example`, async ({ page }) => {
       await page.goto(`${origin}/guide/${slug}/`);

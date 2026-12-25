@@ -8,9 +8,9 @@ Chronaxis renders interactive timelines for project releases, deployments, resou
 | `@chronaxis/browser` | Imperative mounting and navigation in a modern browser |
 | `@chronaxis/react` | A React 18.2–19 client component and an imperative ref |
 | `@chronaxis/vue` | A Vue `^3.5.0` client component and an exposed browser instance |
-| `@chronaxis/angular` (preview) | A standalone Angular 21 or 22 component with typed outputs and an exposed browser instance |
-| `@chronaxis/svelte` (preview) | A Svelte 5 component with callback props and a `bind:this` handle |
-| `@chronaxis/solid` (preview) | A Solid `^1.9.0` component with callback props and a nullable instance ref |
+| `@chronaxis/angular` | A standalone Angular 21 or 22 component with typed outputs and an exposed browser instance |
+| `@chronaxis/svelte` | A Svelte 5 component with callback props and a `bind:this` handle |
+| `@chronaxis/solid` | A Solid `^1.9.0` component with callback props and a nullable instance ref |
 
 [Vanilla TypeScript quickstart](./vanilla.md) · [React quickstart](./react.md) · [Vue quickstart](./vue.md) · [Angular quickstart](./angular.md) · [Svelte quickstart](./svelte.md) · [Solid quickstart](./solid.md)
 

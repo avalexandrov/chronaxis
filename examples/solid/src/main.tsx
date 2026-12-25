@@ -56,7 +56,7 @@ function App() {
           </svg>
           Chronaxis
         </div>
-        <span>Solid preview</span>
+        <span>Solid</span>
       </header>
       <div class="intro">
         <p class="date">18–19 October 2026</p>

@@ -1,9 +1,15 @@
 # Interactive timelines with Solid
 
-This preview uses a local build of `@chronaxis/solid`. Run `npm run build:packages` and `npm pack -w @chronaxis/solid` from the Chronaxis repository root. Copy the archive into a Solid 1.9 TypeScript project configured with `vite-plugin-solid`, then run
+Use Solid 1.9 in a TypeScript project using `vite-plugin-solid`. After npm publication, install the matching Chronaxis packages with
 
 ```sh
-npm install ./chronaxis-solid-0.3.1.tgz @chronaxis/browser@0.3.1
+npm install @chronaxis/solid@0.4.0 @chronaxis/browser@0.4.0
+```
+
+To use the [0.4.0 release archives](https://github.com/avalexandrov/chronaxis/releases/tag/chronaxis-v0.4.0) directly, download the core, browser and Solid tarballs into the project root and run
+
+```sh
+npm install ./chronaxis-core-0.4.0.tgz ./chronaxis-browser-0.4.0.tgz ./chronaxis-solid-0.4.0.tgz
 ```
 
 Use `"jsx": "preserve"` and `"jsxImportSource": "solid-js"` in your TypeScript compiler options. If you target the minimum `solid-js@1.9.0`, use `babel-preset-solid@1.9.0` for the JSX transform, as in the compatibility test.

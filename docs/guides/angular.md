@@ -1,9 +1,15 @@
 # Interactive timelines with Angular 21 and 22
 
-This preview uses a local build of `@chronaxis/angular`. From the Chronaxis repository root, run `npm run build:packages` and `npm pack ./packages/angular/dist`. Copy the resulting archive into an Angular 21 or 22 standalone application and run
+Use Angular 21 or 22 in an Angular standalone application. After npm publication, install the matching Chronaxis packages with
 
 ```sh
-npm install ./chronaxis-angular-0.3.1.tgz @chronaxis/browser@0.3.1
+npm install @chronaxis/angular@0.4.0 @chronaxis/browser@0.4.0
+```
+
+To use the [0.4.0 release archives](https://github.com/avalexandrov/chronaxis/releases/tag/chronaxis-v0.4.0) directly, download the core, browser and Angular tarballs into the project root and run
+
+```sh
+npm install ./chronaxis-core-0.4.0.tgz ./chronaxis-browser-0.4.0.tgz ./chronaxis-angular-0.4.0.tgz
 ```
 
 Use the following HTML for the application's configured index file (usually `src/index.html` in Angular CLI projects).

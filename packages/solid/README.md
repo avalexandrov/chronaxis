@@ -1,6 +1,10 @@
 # @chronaxis/solid
 
-A Solid component for Chronaxis. This local preview requires `solid-js` matching `^1.9.0`. See the [Solid quickstart](https://github.com/avalexandrov/chronaxis/blob/main/docs/guides/solid.md) for a complete application. Build from the repository root with `npm run build:packages` and pack with `npm pack -w @chronaxis/solid`.
+```sh
+npm install @chronaxis/solid@0.4.0 @chronaxis/browser@0.4.0
+```
+
+A Solid component for Chronaxis. It requires `solid-js` matching `^1.9.0`. See the [Solid quickstart](https://avalexandrov.github.io/chronaxis/guide/solid/) for a complete application.
 
 Import `Timeline` from `@chronaxis/solid` and `@chronaxis/browser/styles.css` once in the application. Provide `rows`, `items` and `initialRange`. Pass HTML attributes like `class`, `style` and `aria-label` to the host div. Chronaxis owns its contents.
 

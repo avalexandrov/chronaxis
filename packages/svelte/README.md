@@ -1,8 +1,12 @@
 # @chronaxis/svelte
 
-A Svelte 5 timeline component for Chronaxis. This preview is available from a local build. The peer range is `^5.0.0`. Use a Svelte-aware bundler such as Vite with `@sveltejs/vite-plugin-svelte`.
+```sh
+npm install @chronaxis/svelte@0.4.0 @chronaxis/browser@0.4.0
+```
 
-See the [Svelte quickstart](https://github.com/avalexandrov/chronaxis/blob/main/docs/guides/svelte.md) for a complete application. Build from the repository root with `npm run build:packages` and pack with `npm pack -w @chronaxis/svelte`.
+A Svelte 5 timeline component for Chronaxis. The peer range is `^5.0.0`. Use a Svelte-aware bundler such as Vite with `@sveltejs/vite-plugin-svelte`.
+
+See the [Svelte quickstart](https://avalexandrov.github.io/chronaxis/guide/svelte/) for a complete application.
 
 ## Component API
 

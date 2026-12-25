@@ -2,7 +2,7 @@
 
 Framework-agnostic timelines for the web.
 
-Chronaxis is a TypeScript library for interactive timeline and chart-style interfaces, usable directly in the browser or through thin React and Vue adapters. Its framework-independent core keeps time, layout, and viewport logic separate from DOM rendering.
+Chronaxis is a TypeScript library for interactive timeline and chart-style interfaces, usable directly in the browser or through React, Vue, Angular, Svelte, or Solid adapters. Its framework-independent core keeps time, layout, and viewport logic separate from DOM rendering.
 
 **[Explore the interactive demos and guides](https://avalexandrov.github.io/chronaxis/)**
 
@@ -29,9 +29,9 @@ The public-facing site source is in [`site/`](site/). Build all static pages and
 - **A real browser API.** Use `@chronaxis/browser` directly from vanilla TypeScript or JavaScript; React is optional.
 - **A thin React adapter.** `@chronaxis/react` manages the same browser timeline instance instead of maintaining a separate implementation.
 - **A thin Vue adapter.** `@chronaxis/vue` mounts that same instance and synchronizes changed collections through `setData()`.
-- **Angular 21 and 22 preview.** The [standalone component](docs/guides/angular.md) is available from a local package build.
-- **Svelte 5 preview.** The [Svelte component](docs/guides/svelte.md) exposes the browser instance through `bind:this` and `getInstance()`.
-- **Solid 1.9 preview.** The [Solid component](docs/guides/solid.md) supports batched signal updates and a typed callback ref.
+- **Angular 21 and 22.** The [standalone component](docs/guides/angular.md) provides typed outputs and access to the browser instance.
+- **Svelte 5.** The [Svelte component](docs/guides/svelte.md) exposes the browser instance through `bind:this` and `getInstance()`.
+- **Solid 1.9.** The [Solid component](docs/guides/solid.md) supports batched signal updates and a typed callback ref.
 - **Interactive and accessible by default.** Pan, zoom, selection, keyboard activation, typed events, and focus handling are built in.
 - **Customizable without giving up structure.** Customize item content, row labels, classes, tick formatting, and visual variables while Chronaxis retains geometry, interaction, and accessibility ownership.
 - **Built with large timelines in mind.** Horizontal culling and keyed DOM reuse are part of the renderer, and the development harness profiles datasets of up to 10,000 items.
@@ -57,6 +57,9 @@ The public-facing site source is in [`site/`](site/). Build all static pages and
 | [`@chronaxis/browser`](https://www.npmjs.com/package/@chronaxis/browser) | Browser renderer, interactions, lifecycle, styles, and imperative API |
 | [`@chronaxis/react`](https://www.npmjs.com/package/@chronaxis/react) | Declarative React 18.2–19 adapter with an imperative ref |
 | [`@chronaxis/vue`](https://www.npmjs.com/package/@chronaxis/vue) | Vue 3.5+ adapter with typed events and an exposed browser instance |
+| [`@chronaxis/angular`](docs/guides/angular.md) | Angular 21 or 22 adapter |
+| [`@chronaxis/svelte`](docs/guides/svelte.md) | Svelte 5 adapter |
+| [`@chronaxis/solid`](docs/guides/solid.md) | Solid 1.9 adapter |
 
 ## Installation
 
@@ -243,6 +246,6 @@ npm run test:browser
 npm run test:quickstarts -- --browser
 ```
 
-Use `npm run dev` for the vanilla example, `npm run dev:react` for React, `npm run dev:vue` for Vue, `npm run dev:angular` for the Angular preview, `npm run dev:svelte` for the Svelte preview, `npm run dev:solid` for the Solid preview, and `npm run perf` for the developer benchmark. The [Phase 8 API inventory](docs/api-audit-phase-8.md) records the reviewed public surface.
+Use `npm run dev` for the vanilla example, `npm run dev:react` for React, `npm run dev:vue` for Vue, `npm run dev:angular` for the Angular demo, `npm run dev:svelte` for the Svelte demo, `npm run dev:solid` for the Solid demo, and `npm run perf` for the developer benchmark. The [Phase 8 API inventory](docs/api-audit-phase-8.md) records the reviewed public surface.
 
 Chronaxis is available under the [MIT License](LICENSE). See the [changelog](CHANGELOG.md) for release history.

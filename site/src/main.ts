@@ -91,17 +91,17 @@ function card(example: Example): string {
 }
 const frameworks = ['vanilla', 'react', 'vue', 'angular', 'svelte', 'solid'] as const;
 const integration = {
-  solid: 'Solid 1.9 preview. Build the local package first. Use a callback <code>ref</code> for navigation and <code>batch</code> for paired signal updates.',
-  svelte: 'Svelte 5 preview. Build the local package first. Use <code>bind:this</code> and <code>getInstance()</code> for navigation.',
-  angular: 'Angular 21 and 22 preview. Build the local package first, then bind <code>[initialRange]</code> on <code>&lt;chronaxis-timeline&gt;</code>.',
+  solid: 'Solid 1.9. Use a callback <code>ref</code> for navigation and <code>batch</code> for paired signal updates.',
+  svelte: 'Svelte 5. Use <code>bind:this</code> and <code>getInstance()</code> for navigation.',
+  angular: 'Angular 21 and 22. Bind <code>[initialRange]</code> on <code>&lt;chronaxis-timeline&gt;</code>.',
   vanilla: 'Mount with <code>createTimeline(host, options)</code> and set the opening viewport with <code>range</code>.',
   react: 'Render <code>Timeline</code>, set <code>initialRange</code>, and use its forwarded ref for viewport commands.',
   vue: 'Render <code>Timeline</code>, set <code>:initial-range</code>, and use the instance exposed by its template ref.',
 };
 const install = {
-  solid: 'npm install ./chronaxis-solid-0.3.1.tgz @chronaxis/browser@0.3.1',
-  svelte: 'npm install ./chronaxis-svelte-0.3.1.tgz @chronaxis/browser@0.3.1',
-  angular: 'npm install ./chronaxis-angular-0.3.1.tgz @chronaxis/browser@0.3.1',
+  solid: 'npm install @chronaxis/solid@0.4.0 @chronaxis/browser@0.4.0',
+  svelte: 'npm install @chronaxis/svelte@0.4.0 @chronaxis/browser@0.4.0',
+  angular: 'npm install @chronaxis/angular@0.4.0 @chronaxis/browser@0.4.0',
   vanilla: 'npm install @chronaxis/browser',
   react: 'npm install @chronaxis/react @chronaxis/browser',
   vue: 'npm install @chronaxis/vue @chronaxis/browser vue',

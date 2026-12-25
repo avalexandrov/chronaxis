@@ -2,6 +2,19 @@
 
 All notable user-facing changes to Chronaxis are documented here.
 
+## 0.4.0
+
+### Added
+
+- `@chronaxis/angular` for Angular 21 and 22 with a standalone `TimelineComponent`, typed outputs and an `instance` getter.
+- `@chronaxis/svelte` for Svelte 5 with callback props and a `bind:this` handle exposing `getInstance()`.
+- `@chronaxis/solid` for SolidJS `^1.9.0` with batched updates and a callback ref.
+- Quickstarts, live demos and packed consumer tests covering server rendering, hydration and remounts for all three adapters.
+
+### Changed
+
+- All seven packages use version `0.4.0`. Each adapter depends on the matching browser release, which depends on the matching core release.
+
 ## 0.3.1
 
 ### Fixed

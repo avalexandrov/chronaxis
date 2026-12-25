@@ -1,17 +1,20 @@
 ---
 name: chronaxis
-description: Integrate or troubleshoot Chronaxis interactive timelines in Vanilla TypeScript, React, or Vue, including deployment history, project releases, resource booking, and overlapping timeline items.
+description: Integrate or troubleshoot Chronaxis interactive timelines in Vanilla TypeScript, React, Vue, Angular, Svelte, or Solid, including deployment history, project releases, resource booking, and overlapping timeline items.
 ---
 
 # Chronaxis integration
 
-Check the app's package manifest or lockfile for the installed Chronaxis version. The current quickstarts target `0.3.1`. For another release, open the matching package README from the [release documentation](https://avalexandrov.github.io/chronaxis/guide/versions.md).
+Check the app's package manifest or lockfile for the installed Chronaxis version. The current quickstarts target `0.4.0`. For another release, open the matching package README from the [release documentation](https://avalexandrov.github.io/chronaxis/guide/versions.md).
 
 | Application | Package and guide |
 | --- | --- |
 | Vanilla browser app | `@chronaxis/browser` · [Vanilla guide](https://avalexandrov.github.io/chronaxis/guide/vanilla.md) |
 | React 18.2–19 | `@chronaxis/react` and `@chronaxis/browser` · [React guide](https://avalexandrov.github.io/chronaxis/guide/react.md) |
 | Vue `^3.5.0` | `@chronaxis/vue` and `@chronaxis/browser` · [Vue guide](https://avalexandrov.github.io/chronaxis/guide/vue.md) |
+| Angular 21 or 22 | `@chronaxis/angular` and `@chronaxis/browser` · [Angular guide](https://avalexandrov.github.io/chronaxis/guide/angular.md) |
+| Svelte 5 | `@chronaxis/svelte` and `@chronaxis/browser` · [Svelte guide](https://avalexandrov.github.io/chronaxis/guide/svelte.md) |
+| Solid 1.9 | `@chronaxis/solid` and `@chronaxis/browser` · [Solid guide](https://avalexandrov.github.io/chronaxis/guide/solid.md) |
 | DOM-free normalization or layout | `@chronaxis/core` · [Package and API reference](https://avalexandrov.github.io/chronaxis/guide/api.md) |
 
 - Mount in the browser and give the host a usable width and accessible name. Import `@chronaxis/browser/styles.css` explicitly so the production bundle includes the styles.

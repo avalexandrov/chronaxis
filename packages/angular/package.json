@@ -1,8 +1,12 @@
 {
   "name": "@chronaxis/angular",
-  "version": "0.3.1",
+  "version": "0.4.0",
   "description": "Standalone Angular timeline component for resource bookings and release plans.",
+  "publishConfig": { "access": "public" },
   "license": "MIT",
+  "homepage": "https://avalexandrov.github.io/chronaxis/guide/angular/",
+  "bugs": "https://github.com/avalexandrov/chronaxis/issues",
+  "keywords": ["timeline", "typescript", "visualization", "scheduler", "angular"],
   "repository": {
     "type": "git",
     "url": "git+https://github.com/avalexandrov/chronaxis.git",
@@ -17,7 +21,7 @@
     "typecheck": "ngc -p tsconfig.tests.json --noEmit"
   },
   "dependencies": {
-    "@chronaxis/browser": "0.3.1",
+    "@chronaxis/browser": "0.4.0",
     "tslib": "^2.8.1"
   },
   "peerDependencies": {
