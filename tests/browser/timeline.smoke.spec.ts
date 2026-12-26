@@ -47,7 +47,9 @@ test.describe('vanilla browser timeline', () => {
     await page.getByRole('button', { name: 'Zoom in' }).click();
     await expect(page.getByText(/rangeChange .* via zoomIn/)).toBeVisible();
 
-    const box = await timeline.locator('.chronaxis-items').boundingBox();
+    const plot = timeline.locator('.chronaxis-items');
+    await plot.scrollIntoViewIfNeeded();
+    const box = await plot.boundingBox();
     expect(box).not.toBeNull();
     await page.mouse.move(box!.x + box!.width * 0.7, box!.y + 120);
     await page.mouse.down();
