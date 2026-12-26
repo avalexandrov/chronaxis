@@ -2,15 +2,15 @@
 
 Chronaxis renders interactive timelines for project releases, deployments, resource bookings, and event histories. Choose the package that matches the host application.
 
-| Package | Use it for |
+| npm package | Use it for |
 | --- | --- |
-| `@chronaxis/core` | DOM-free time normalization, layout, and viewport math in Node or the browser |
-| `@chronaxis/browser` | Imperative mounting and navigation in a modern browser |
-| `@chronaxis/react` | A React 18.2–19 client component and an imperative ref |
-| `@chronaxis/vue` | A Vue `^3.5.0` client component and an exposed browser instance |
-| `@chronaxis/angular` | A standalone Angular 21 or 22 component with typed outputs and an exposed browser instance |
-| `@chronaxis/svelte` | A Svelte 5 component with callback props and a `bind:this` handle |
-| `@chronaxis/solid` | A Solid `^1.9.0` component with callback props and a nullable instance ref |
+| [`@chronaxis/core`](https://www.npmjs.com/package/@chronaxis/core) | DOM-free time normalization, layout, and viewport math in Node or the browser |
+| [`@chronaxis/browser`](https://www.npmjs.com/package/@chronaxis/browser) | Imperative mounting and navigation in a modern browser |
+| [`@chronaxis/react`](https://www.npmjs.com/package/@chronaxis/react) | A React 18.2–19 client component and an imperative ref |
+| [`@chronaxis/vue`](https://www.npmjs.com/package/@chronaxis/vue) | A Vue `^3.5.0` client component and an exposed browser instance |
+| [`@chronaxis/angular`](https://www.npmjs.com/package/@chronaxis/angular) | A standalone Angular 21 or 22 component with typed outputs and an exposed browser instance |
+| [`@chronaxis/svelte`](https://www.npmjs.com/package/@chronaxis/svelte) | A Svelte 5 component with callback props and a `bind:this` handle |
+| [`@chronaxis/solid`](https://www.npmjs.com/package/@chronaxis/solid) | A Solid `^1.9.0` component with callback props and a nullable instance ref |
 
 [Vanilla TypeScript quickstart](./vanilla.md) · [React quickstart](./react.md) · [Vue quickstart](./vue.md) · [Angular quickstart](./angular.md) · [Svelte quickstart](./svelte.md) · [Solid quickstart](./solid.md)
 

@@ -1,15 +1,9 @@
 # Interactive timelines with Svelte 5
 
-Use Svelte 5 in a TypeScript project using Vite and `@sveltejs/vite-plugin-svelte`. After npm publication, install the matching Chronaxis packages with
+In a Svelte 5 TypeScript project with Vite and `@sveltejs/vite-plugin-svelte`, install [`@chronaxis/svelte`](https://www.npmjs.com/package/@chronaxis/svelte) and [`@chronaxis/browser`](https://www.npmjs.com/package/@chronaxis/browser) from npm.
 
 ```sh
 npm install @chronaxis/svelte@0.4.0 @chronaxis/browser@0.4.0
-```
-
-To use the [0.4.0 release archives](https://github.com/avalexandrov/chronaxis/releases/tag/chronaxis-v0.4.0) directly, download the core, browser and Svelte tarballs into the project root and run
-
-```sh
-npm install ./chronaxis-core-0.4.0.tgz ./chronaxis-browser-0.4.0.tgz ./chronaxis-svelte-0.4.0.tgz
 ```
 
 Use the following `svelte.config.js` in the project root for TypeScript preprocessing. If you already have this file, keep your other settings and update the preprocessor. This lets the example compile on the first Svelte 5 release as well.

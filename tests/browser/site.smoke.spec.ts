@@ -31,16 +31,19 @@ test.describe('static discovery site', () => {
     await expect(page.getByRole('heading', { name: 'Chronaxis in Vue' })).toBeVisible();
     await page.goto(`${origin}/`);
     await page.getByRole('tab', { name: 'Angular' }).click();
+    await expect(page.getByRole('link', { name: '@chronaxis/angular on npm' })).toHaveAttribute('href', 'https://www.npmjs.com/package/@chronaxis/angular');
     await page.getByRole('link', { name: 'Try Angular live' }).click();
     await expect(page.getByRole('heading', { name: 'Release schedule' })).toBeVisible();
     await expect(page.getByRole('button', { name: 'Design review' })).toBeVisible();
     await page.goto(`${origin}/`);
     await page.getByRole('tab', { name: 'Svelte' }).click();
+    await expect(page.getByRole('link', { name: '@chronaxis/svelte on npm' })).toHaveAttribute('href', 'https://www.npmjs.com/package/@chronaxis/svelte');
     await page.getByRole('link', { name: 'Try Svelte live' }).click();
     await expect(page.getByRole('heading', { name: 'Studio schedule' })).toBeVisible();
     await expect(page.getByRole('button', { name: 'Guitar' })).toBeVisible();
     await page.goto(`${origin}/`);
     await page.getByRole('tab', { name: 'Solid' }).click();
+    await expect(page.getByRole('link', { name: '@chronaxis/solid on npm' })).toHaveAttribute('href', 'https://www.npmjs.com/package/@chronaxis/solid');
     await page.getByRole('link', { name: 'Try Solid live' }).click();
     await expect(page.getByRole('heading', { name: 'Observatory bookings' })).toBeVisible();
     await expect(page.getByRole('button', { name: 'Vega' })).toBeVisible();
@@ -134,6 +137,10 @@ test.describe('documentation without JavaScript', () => {
       await expect(page.locator('main h1')).toBeVisible();
       await expect(page.locator('main pre').filter({ hasText: command })).toBeVisible();
       await expect(page.locator('main pre').filter({ hasText: entryPoint })).toBeVisible();
+      if (['angular', 'svelte', 'solid'].includes(slug)) {
+        const adapter = page.getByRole('link', { name: `@chronaxis/${slug}`, exact: true });
+        await expect(adapter).toHaveAttribute('href', `https://www.npmjs.com/package/@chronaxis/${slug}`);
+      }
       const markdown = page.getByRole('link', { name: 'View as Markdown' });
       const url = new URL((await markdown.getAttribute('href'))!, page.url());
       expect(url.toString()).toBe(`${origin}/guide/${slug}.md`);

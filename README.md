@@ -51,38 +51,57 @@ The public-facing site source is in [`site/`](site/). Build all static pages and
 
 ## Packages
 
+All seven packages are available on npm. Angular, Svelte, and Solid support starts with Chronaxis 0.4.0.
+
 | Package | Purpose |
 | --- | --- |
 | [`@chronaxis/core`](https://www.npmjs.com/package/@chronaxis/core) | Pure normalization, scale, ruler, layout, and viewport math |
 | [`@chronaxis/browser`](https://www.npmjs.com/package/@chronaxis/browser) | Browser renderer, interactions, lifecycle, styles, and imperative API |
 | [`@chronaxis/react`](https://www.npmjs.com/package/@chronaxis/react) | Declarative React 18.2–19 adapter with an imperative ref |
 | [`@chronaxis/vue`](https://www.npmjs.com/package/@chronaxis/vue) | Vue 3.5+ adapter with typed events and an exposed browser instance |
-| [`@chronaxis/angular`](docs/guides/angular.md) | Angular 21 or 22 adapter |
-| [`@chronaxis/svelte`](docs/guides/svelte.md) | Svelte 5 adapter |
-| [`@chronaxis/solid`](docs/guides/solid.md) | Solid 1.9 adapter |
+| [`@chronaxis/angular`](https://www.npmjs.com/package/@chronaxis/angular) | Angular 21 or 22 adapter |
+| [`@chronaxis/svelte`](https://www.npmjs.com/package/@chronaxis/svelte) | Svelte 5 adapter |
+| [`@chronaxis/solid`](https://www.npmjs.com/package/@chronaxis/solid) | Solid 1.9 adapter |
 
 ## Installation
 
-Vanilla TypeScript or JavaScript:
+[Vanilla TypeScript or JavaScript quickstart](docs/guides/vanilla.md)
 
 ```sh
 npm install @chronaxis/browser
 ```
 
-React:
+[React quickstart](docs/guides/react.md)
 
 ```sh
 npm install @chronaxis/react @chronaxis/browser
 ```
 
-Vue:
+[Vue quickstart](docs/guides/vue.md)
 
 ```sh
 npm install @chronaxis/vue @chronaxis/browser vue
 ```
 
-Chronaxis is ESM-only. The browser and React packages require DOM typings when used from TypeScript.
-The Vue package also requires DOM typings.
+[Angular quickstart](docs/guides/angular.md)
+
+```sh
+npm install @chronaxis/angular @chronaxis/browser
+```
+
+[Svelte quickstart](docs/guides/svelte.md)
+
+```sh
+npm install @chronaxis/svelte @chronaxis/browser
+```
+
+[Solid quickstart](docs/guides/solid.md)
+
+```sh
+npm install @chronaxis/solid @chronaxis/browser
+```
+
+Chronaxis is ESM-only. TypeScript projects using the browser package or a framework adapter need DOM typings.
 
 ## Vanilla JavaScript / TypeScript
 
