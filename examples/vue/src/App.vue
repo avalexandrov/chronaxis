@@ -52,7 +52,10 @@ function updateData() {
 
 <template>
   <main>
-    <p class="eyebrow">Vue adapter validation</p>
+    <header>
+      <div class="brand">Chronaxis</div>
+      <span class="framework">Vue</span>
+    </header>
     <h1>Chronaxis in Vue</h1>
     <p>Reactive data flows into one browser timeline. The viewport and selection stay in Chronaxis.</p>
     <div class="toolbar" aria-label="Timeline controls">
@@ -70,13 +73,14 @@ function updateData() {
       :rows="data.rows"
       :items="data.items"
       :initial-range="initialRange"
+      :row-label-width="120"
       :interactions="{ pan: true, wheelZoom: 'modifier' }"
       :overlap="{ mode: 'stack' }"
       @range-change="onRangeChange"
       @item-click="onItemClick"
       @selection-change="onSelectionChange"
     />
-    <section aria-label="Recent events">
+    <section class="events" aria-label="Recent events">
       <h2>Events</h2>
       <p v-if="events.length === 0">Select an item or use a control.</p>
       <ul v-else><li v-for="(event, index) in events" :key="index">{{ event }}</li></ul>

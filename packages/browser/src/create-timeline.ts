@@ -178,11 +178,16 @@ export function createTimeline<T>(container: HTMLElement, options: TimelineOptio
   const validationWidth = initialWidth > 1
     ? initialWidth
     : Math.max((state.layoutOptions.rowLabelWidth ?? 140) + 1, 2);
+  const layoutOptions = (width: number): LayoutOptions => ({
+    ...state.layoutOptions,
+    width,
+    rulerHeight: state.layoutOptions.rulerHeight ?? Math.round(Math.min(154, Math.max(60, width * 0.13))),
+  });
   const initialScene = layoutTimeline({
     range: state.range,
     rows: state.rows,
     items: state.items,
-    options: { ...state.layoutOptions, width: validationWidth },
+    options: layoutOptions(validationWidth),
   });
   const root = document.createElement('div');
   root.className = 'chronaxis';
@@ -222,9 +227,10 @@ export function createTimeline<T>(container: HTMLElement, options: TimelineOptio
       range: state.range,
       rows: state.rows,
       items: state.items,
-      options: { ...state.layoutOptions, width },
+      options: layoutOptions(width),
     });
     renderScene(root, nextScene, {
+      range: state.range,
       selectedItemId: state.selectedItemId,
       rowsById: state.rowsById,
       itemsById: state.itemsById,
@@ -417,6 +423,7 @@ export function createTimeline<T>(container: HTMLElement, options: TimelineOptio
   let observer: ResizeObserver | undefined;
   try {
     if (initialWidth > 1) renderScene(root, initialScene, {
+      range: state.range,
       selectedItemId: null,
       rowsById: state.rowsById,
       itemsById: state.itemsById,

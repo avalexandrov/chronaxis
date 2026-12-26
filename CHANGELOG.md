@@ -2,6 +2,14 @@
 
 All notable user-facing changes to Chronaxis are documented here.
 
+## 1.0.0
+
+### Changed
+
+- All seven packages now use version `1.0.0`. Public TypeScript APIs and framework peer ranges are unchanged from 0.4.0.
+- The browser and framework timelines now show responsive UTC headings, numbered rows, striped bars, inverted hover and yellow selection. The browser ruler grows to 60–154 pixels by default. Set `rulerHeight: 42` for the previous height.
+- Updated the website and all demos. See the [migration guide](docs/guides/versions.md#upgrading-from-040) for layout and theme changes.
+
 ## 0.4.0
 
 ### Added

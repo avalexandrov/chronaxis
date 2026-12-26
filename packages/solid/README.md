@@ -1,7 +1,7 @@
 # @chronaxis/solid
 
 ```sh
-npm install @chronaxis/solid@0.4.0 @chronaxis/browser@0.4.0
+npm install @chronaxis/solid@1.0.0 @chronaxis/browser@1.0.0
 ```
 
 A Solid component for Chronaxis. It requires `solid-js` matching `^1.9.0`. See the [Solid quickstart](https://avalexandrov.github.io/chronaxis/guide/solid/) for a complete application.

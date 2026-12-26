@@ -42,13 +42,8 @@
 
 <main>
   <header>
-    <div class="brand">
-      <svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true">
-        <path d="M3 14v4m5-9v14m5-19v24m6-18v12m5-15v18m5-12v6" stroke="currentColor" stroke-width="3" stroke-linecap="round" />
-      </svg>
-      Chronaxis
-    </div>
-    <span>Svelte 5</span>
+    <div class="brand">Chronaxis</div>
+    <span class="framework">Svelte 5</span>
   </header>
 
   <div class="title">
@@ -83,7 +78,7 @@
       {initialRange}
       viewport={{ minZoomDuration: 60 * 60 * 1000, maxZoomDuration: 24 * 60 * 60 * 1000 }}
       overlap={{ mode: 'stack' }}
-      rowLabelWidth={108}
+      rowLabelWidth={136}
       defaultRowHeight={74}
       itemHeight={36}
       getItemClassName={item => 'session-' + item.rowId}

@@ -1,6 +1,6 @@
 {
   "name": "@chronaxis/browser",
-  "version": "0.4.0",
+  "version": "1.0.0",
   "description": "Interactive TypeScript timelines for deployments, release plans, and resource schedules.",
   "keywords": ["timeline", "typescript", "visualization", "scheduler", "browser"],
   "repository": {
@@ -34,6 +34,6 @@
     "typecheck": "tsc -p tsconfig.json --noEmit"
   },
   "dependencies": {
-    "@chronaxis/core": "0.4.0"
+    "@chronaxis/core": "1.0.0"
   }
 }

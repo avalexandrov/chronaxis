@@ -1,3 +1,4 @@
+import { generateTickTimes, timeToX, type TimeRange } from '@chronaxis/core';
 import type { NormalizedTimelineItem, TimelineRow, TimelineScene } from '@chronaxis/core';
 import { itemSnapshot, rowSnapshot } from './snapshots.js';
 import type {
@@ -12,6 +13,7 @@ const SVG_NS = 'http://www.w3.org/2000/svg';
 type RenderContent = Node | string | null;
 
 export interface RenderOptions<T = unknown> {
+  range: TimeRange;
   selectedItemId: string | null;
   rowsById: ReadonlyMap<string, TimelineRow>;
   itemsById: ReadonlyMap<string, NormalizedTimelineItem<T>>;
@@ -98,7 +100,6 @@ function replaceContent(node: HTMLElement, content: RenderContent): void {
 function createState<T>(document: Document): RenderState<T> {
   const ruler = element(document, 'div', 'chronaxis-ruler');
   const corner = element(document, 'div', 'chronaxis-ruler-corner');
-  corner.textContent = 'Timeline';
   const tickLayer = element(document, 'div', 'chronaxis-ruler-ticks');
   ruler.append(corner, tickLayer);
   const body = element(document, 'div', 'chronaxis-body');
@@ -119,6 +120,49 @@ function isMounted(root: HTMLElement, state: RenderState<unknown>): boolean {
 function applyConsumerClasses(node: HTMLElement, previous: string[], next: string[]): void {
   if (previous.length > 0) node.classList.remove(...previous);
   if (next.length > 0) node.classList.add(...next);
+}
+
+const monthName = new Intl.DateTimeFormat('en-US', { month: 'short', timeZone: 'UTC' });
+
+// Project calendar boundaries independently of the minor ticks. A week can
+// straddle two months, and the viewport can begin partway through either.
+function renderHeadings(
+  fragment: DocumentFragment, corner: HTMLElement, scene: TimelineScene, range: TimeRange,
+): void {
+  const first = new Date(range.start);
+  const last = new Date(Math.ceil(range.end) - 1);
+  const year = first.getUTCFullYear();
+  const years = last.getUTCFullYear() - year;
+  const quarter = Math.floor(first.getUTCMonth() / 3);
+  const sameQuarter = years === 0 && quarter === Math.floor(last.getUTCMonth() / 3);
+  const compact = scene.rulerHeight < 54;
+  corner.textContent = compact ? 'Timeline' : sameQuarter ? `Q${quarter + 1}` : years ? 'UTC' : String(year);
+  const cornerSize = Math.min(scene.rulerHeight * 0.85, scene.rowLabelWidth / (sameQuarter ? 1.32 : 2.8));
+  corner.style.fontSize = compact ? '13px' : `${cornerSize}px`;
+  if (compact) return;
+
+  const scale = { range, width: scene.plotWidth };
+  const days = (range.end - range.start) / 86_400_000;
+  const unit = days <= 5 && days * 96 <= scene.plotWidth ? 'day' : days * 2 <= scene.plotWidth ? 'month' : 'year';
+  const overview = years > scene.plotWidth / 96;
+  const boundaries = overview ? [] : generateTickTimes(range, { unit, step: 1, approximateMs: 0 });
+  let start = range.start;
+  for (const end of [...boundaries, range.end]) {
+    const x = timeToX(start, scale);
+    const width = timeToX(end, scale) - x;
+    if (width >= 48) {
+      const date = new Date(start);
+      const heading = element(corner.ownerDocument, 'span', 'chronaxis-period');
+      const month = monthName.format(date).toUpperCase();
+      heading.textContent = overview ? `${year}–${year + years}`
+        : unit === 'year' ? String(date.getUTCFullYear())
+        : unit === 'day' ? `${date.getUTCDate()} ${month}` : month;
+      const size = Math.min((scene.rulerHeight - 28) * 1.1, (width - 10) / (heading.textContent.length * 0.65));
+      heading.style.cssText = `left:${x}px;font-size:${size}px`;
+      fragment.append(heading);
+    }
+    start = end;
+  }
 }
 
 export function renderScene<T>(root: HTMLElement, scene: TimelineScene, options: RenderOptions<T>): void {
@@ -200,9 +244,13 @@ export function renderScene<T>(root: HTMLElement, scene: TimelineScene, options:
   state.corner.style.width = `${scene.rowLabelWidth}px`;
   state.tickLayer.style.cssText = `left:${scene.plotX}px;width:${scene.plotWidth}px;height:${scene.rulerHeight}px`;
   const tickFragment = document.createDocumentFragment();
+  renderHeadings(tickFragment, state.corner, scene, options.range);
   scene.ticks.forEach((tick, index) => {
     const label = element(document, 'div', 'chronaxis-tick-label');
-    label.style.left = `${tick.x}px`;
+    const next = scene.ticks[index + 1];
+    const space = (next?.x ?? scene.plotWidth) - tick.x;
+    label.style.cssText = `left:${tick.x}px;max-width:${space}px`;
+    if (!next && space < 48) label.hidden = true;
     label.textContent = tickLabels[index] ?? '';
     tickFragment.append(label);
   });
@@ -297,6 +345,8 @@ export function renderScene<T>(root: HTMLElement, scene: TimelineScene, options:
     const geometry = `left:${item.x}px;top:${item.y}px;width:${item.width}px;height:${item.height}px`;
     if (current.geometry !== geometry) {
       node.style.cssText = geometry;
+      node.classList.toggle('chronaxis-item--short', item.width < 96);
+      node.classList.toggle('chronaxis-item--point', item.width < 24);
       current.geometry = geometry;
     }
     if (created || current.source !== prepared.source) {
@@ -323,7 +373,10 @@ export function renderScene<T>(root: HTMLElement, scene: TimelineScene, options:
       node.classList.toggle('chronaxis-item-clipped-end', item.clippedEnd);
       current.clippedEnd = item.clippedEnd;
     }
-    if (prepared.refreshContent) replaceContent(node, prepared.content!);
+    if (prepared.refreshContent) {
+      node.classList.toggle('chronaxis-item--default', !options.renderItem);
+      replaceContent(node, prepared.content!);
+    }
     current.source = prepared.source;
     current.selected = prepared.selected;
     if (state.plot.children[index] !== node) {

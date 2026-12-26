@@ -85,6 +85,19 @@ test.describe('static discovery site', () => {
     });
   }
 
+  test('standalone demos fit a phone viewport and share the default timeline colors', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    for (const demo of ['vanilla', 'react', 'vue', 'angular', 'svelte', 'solid']) {
+      await page.goto(`${origin}/try/${demo}/`);
+      await expect(page.locator('header .framework')).toBeVisible();
+      const item = page.locator('.chronaxis-item[aria-pressed="false"]').first();
+      await expect(item).toHaveCSS('background-color', 'rgb(8, 8, 8)');
+      expect(await page.evaluate(() => document.documentElement.scrollWidth), demo).toBeLessThanOrEqual(390);
+      await item.press('Enter');
+      await expect(page.locator('.chronaxis-item[aria-pressed="true"]').first()).toHaveCSS('background-color', 'rgb(255, 245, 0)');
+    }
+  });
+
   test('home and example have no serious accessibility findings', async ({ page }) => {
     for (const route of ['', 'examples/booking/']) {
       await page.goto(`${origin}/${route}`);
@@ -128,9 +141,9 @@ test.describe('documentation without JavaScript', () => {
     ['vanilla', 'npm install @chronaxis/browser', 'createTimeline'],
     ['react', 'npm install @chronaxis/react @chronaxis/browser', 'createRoot'],
     ['vue', 'npm install @chronaxis/vue @chronaxis/browser vue', 'createApp'],
-    ['angular', 'npm install @chronaxis/angular@0.4.0 @chronaxis/browser@0.4.0', 'bootstrapApplication'],
-    ['svelte', 'npm install @chronaxis/svelte@0.4.0 @chronaxis/browser@0.4.0', 'bind:this'],
-    ['solid', 'npm install @chronaxis/solid@0.4.0 @chronaxis/browser@0.4.0', 'createSignal'],
+    ['angular', 'npm install @chronaxis/angular@1.0.0 @chronaxis/browser@1.0.0', 'bootstrapApplication'],
+    ['svelte', 'npm install @chronaxis/svelte@1.0.0 @chronaxis/browser@1.0.0', 'bind:this'],
+    ['solid', 'npm install @chronaxis/solid@1.0.0 @chronaxis/browser@1.0.0', 'createSignal'],
   ] as const) {
     test(`${slug} shows the installation command and example`, async ({ page }) => {
       await page.goto(`${origin}/guide/${slug}/`);

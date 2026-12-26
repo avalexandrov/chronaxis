@@ -88,7 +88,9 @@ function pointer(root: HTMLElement, type: string, options: PointerEventInit): Po
   const event = new Event(type, { bubbles: true, cancelable: true }) as PointerEvent;
   Object.defineProperties(event, {
     clientX: { value: options.clientX ?? 0 },
-    clientY: { value: options.clientY ?? 70 },
+    clientY: { value: options.clientY ?? 28 + parseFloat(
+      root.closest('.chronaxis')!.querySelector<HTMLElement>('.chronaxis-ruler')!.style.height,
+    ) },
     pointerId: { value: options.pointerId ?? 1 },
     pointerType: { value: options.pointerType ?? 'mouse' },
     isPrimary: { value: options.isPrimary ?? true },
@@ -197,6 +199,26 @@ describe('createTimeline lifecycle', () => {
     expect(container.querySelector('.chronaxis')).toBeNull();
     expect(observers[0]?.disconnect).toHaveBeenCalledTimes(1);
     expect(frames.size).toBe(0);
+  });
+});
+
+describe('calendar headings', () => {
+  it('updates UTC periods across a year boundary and excludes the ending instant', () => {
+    const container = containerAt(1120);
+    const timeline = createTimeline(container, timelineOptions());
+    const headings = () => [...container.querySelectorAll('.chronaxis-period')].map(node => node.textContent);
+    expect(headings()).toEqual(['JAN']);
+    timeline.setRange({ start: '2026-12-20', end: '2027-02-01' });
+    flushFrame();
+    expect(headings()).toEqual(['DEC', 'JAN']);
+    expect(container.querySelector('.chronaxis-ruler-corner')?.textContent).toBe('UTC');
+  });
+
+  it('keeps an explicit compact ruler single-tiered', () => {
+    const container = containerAt(1120);
+    createTimeline(container, { ...timelineOptions(), rulerHeight: 42 });
+    expect(container.querySelector('.chronaxis-period')).toBeNull();
+    expect(container.querySelector('.chronaxis-tick-label')).not.toBeNull();
   });
 });
 

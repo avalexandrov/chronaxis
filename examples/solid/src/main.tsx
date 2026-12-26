@@ -49,14 +49,8 @@ function App() {
   return (
     <main>
       <header>
-        <div class="brand">
-          <svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true">
-            <circle cx="16" cy="16" r="10" fill="currentColor" />
-            <ellipse cx="16" cy="16" rx="16" ry="5" transform="rotate(-32 16 16)" stroke="currentColor" fill="none" stroke-width="2" />
-          </svg>
-          Chronaxis
-        </div>
-        <span>Solid</span>
+        <div class="brand">Chronaxis</div>
+        <span class="framework">Solid</span>
       </header>
       <div class="intro">
         <p class="date">18–19 October 2026</p>
@@ -78,7 +72,7 @@ function App() {
           aria-label="Telescope bookings"
           rows={rows()} items={items()} initialRange={night}
           overlap={{ mode: 'stack' }} viewport={{ minZoomDuration: 3600000, maxZoomDuration: 86400000 }}
-          defaultRowHeight={70} rowLabelWidth={90} itemHeight={34}
+          defaultRowHeight={70} rowLabelWidth={112} itemHeight={34}
           getItemClassName={item => 'dome-' + item.rowId}
           formatTick={tick => clock.format(tick.time)}
           onRangeChange={event => setRange(event.range)}

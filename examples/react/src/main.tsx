@@ -53,10 +53,13 @@ function App() {
 
   return (
     <main>
-      <p className="eyebrow">Thin framework adapter, full Chronaxis engine</p>
+      <header>
+        <div className="brand">Chronaxis</div>
+        <span className="framework">React</span>
+      </header>
       <h1>Chronaxis — React Adapter</h1>
       <p className="intro">
-        Rows and items come from React state. Concurrent discovery work uses creation-time stack lanes while viewport interaction stays inside Chronaxis.
+        Update the project in React, then zoom or pan to explore overlapping tasks.
       </p>
 
       <div className="toolbar" aria-label="Timeline controls">
@@ -75,10 +78,10 @@ function App() {
           ref={timelineRef}
           className="react-timeline"
           aria-label="React project timeline"
-          style={{ height: 390 }}
           rows={data.rows}
           items={data.items}
           initialRange={initialRange}
+          rowLabelWidth={128}
           interactions={{ pan: true, wheelZoom: 'modifier' }}
           overlap={{ mode: 'stack' }}
           getItemClassName={(item) => `status-${item.data?.status ?? 'planned'}`}

@@ -36,7 +36,7 @@ The public-facing site source is in [`site/`](site/). Build all static pages and
 - **Customizable without giving up structure.** Customize item content, row labels, classes, tick formatting, and visual variables while Chronaxis retains geometry, interaction, and accessibility ownership.
 - **Built with large timelines in mind.** Horizontal culling and keyed DOM reuse are part of the renderer, and the development harness profiles datasets of up to 10,000 items.
 
-> Chronaxis is currently `0.x`. The main data, layout, browser-instance, event, and framework component APIs are intended for public use, while DOM customization callbacks, exact renderer structure, and adapter creation-time configuration may evolve with feedback.
+The 1.x compatibility commitment covers documented public exports, options, events, framework components, CSS variables and stable hooks. Internal DOM structure and exact visual styling may change. [Upgrading from 0.4.0](docs/guides/versions.md#upgrading-from-040)
 
 ## Features
 
@@ -214,9 +214,11 @@ Import the base stylesheet once:
 import '@chronaxis/browser/styles.css';
 ```
 
+The default browser ruler scales from 60 to 154 pixels with the container width. Its UTC calendar headings follow the visible range. Set `rulerHeight: 42` for a compact, single-tier ruler. Default bars show diagonal stripes when at least 96 pixels wide. Custom `renderItem` content owns the full bar.
+
 All library selectors are scoped to `.chronaxis`. Stable hooks include `.chronaxis-ruler`, `.chronaxis-row`, `.chronaxis-row-label`, `.chronaxis-item`, and `.chronaxis-item--selected`. Identity is available through `data-chronaxis-item-id` and `data-chronaxis-row-id`.
 
-The supported visual variables are `--chronaxis-font-family`, `--chronaxis-font-size`, `--chronaxis-background`, `--chronaxis-text-color`, `--chronaxis-muted-text-color`, `--chronaxis-border-color`, `--chronaxis-grid-color`, `--chronaxis-row-border-color`, `--chronaxis-row-alt-background`, `--chronaxis-ruler-background`, `--chronaxis-ruler-border-color`, `--chronaxis-item-background`, `--chronaxis-item-text-color`, `--chronaxis-item-border-color`, `--chronaxis-item-border-radius`, `--chronaxis-item-selected-outline`, and `--chronaxis-focus-ring`. Every variable has a fallback in the base stylesheet and none changes layout geometry.
+The supported visual variables are `--chronaxis-font-family`, `--chronaxis-font-size`, `--chronaxis-background`, `--chronaxis-text-color`, `--chronaxis-muted-text-color`, `--chronaxis-border-color`, `--chronaxis-grid-color`, `--chronaxis-row-border-color`, `--chronaxis-row-alt-background`, `--chronaxis-ruler-background`, `--chronaxis-ruler-border-color`, `--chronaxis-item-background`, `--chronaxis-item-text-color`, `--chronaxis-item-border-color`, `--chronaxis-item-border-radius`, `--chronaxis-item-hover-background`, `--chronaxis-item-hover-text-color`, `--chronaxis-item-selected-background`, `--chronaxis-item-selected-text-color`, `--chronaxis-item-selected-outline`, and `--chronaxis-focus-ring`. Every variable has a fallback in the base stylesheet and none changes layout geometry.
 
 ## Accessibility
 

@@ -1,7 +1,7 @@
 # @chronaxis/svelte
 
 ```sh
-npm install @chronaxis/svelte@0.4.0 @chronaxis/browser@0.4.0
+npm install @chronaxis/svelte@1.0.0 @chronaxis/browser@1.0.0
 ```
 
 A Svelte 5 timeline component for Chronaxis. The peer range is `^5.0.0`. Use a Svelte-aware bundler such as Vite with `@sveltejs/vite-plugin-svelte`.

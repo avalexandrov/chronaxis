@@ -6,6 +6,34 @@ test.describe('vanilla browser timeline', () => {
     await page.goto('http://127.0.0.1:4173');
   });
 
+  test('shows calendar headings and high contrast selection at wide and compact sizes', async ({ page }) => {
+    const timeline = page.getByLabel('Product delivery timeline');
+    await expect(timeline.locator('.chronaxis-period')).toHaveText(['JAN', 'FEB', 'MAR']);
+    const flows = timeline.getByRole('button', { name: 'Core flows' });
+    await expect(flows).toHaveCSS('background-color', 'rgb(255, 245, 0)');
+    await expect(flows).toHaveAttribute('aria-pressed', 'true');
+    await page.setViewportSize({ width: 390, height: 844 });
+    await expect(timeline.locator('.chronaxis-ruler')).toHaveCSS('height', '60px');
+    await expect(flows).toHaveAttribute('aria-pressed', 'true');
+    await expect(timeline.locator('.chronaxis-ruler-corner')).toHaveText('Q1');
+  });
+
+  test('inverts unselected bars on hover without moving them or obscuring selection', async ({ page }) => {
+    const timeline = page.getByLabel('Product delivery timeline');
+    const item = timeline.getByRole('button', { name: 'Market landscape' });
+    const selected = timeline.getByRole('button', { name: 'Core flows' });
+    await timeline.scrollIntoViewIfNeeded();
+    const bounds = await item.boundingBox();
+    await item.hover();
+    await expect(item).toHaveCSS('background-color', 'rgb(255, 255, 255)');
+    await expect(item).toHaveCSS('color', 'rgb(8, 8, 8)');
+    await expect(item).not.toHaveCSS('box-shadow', 'none');
+    expect(await item.boundingBox()).toEqual(bounds);
+    await selected.hover();
+    await expect(item).toHaveCSS('background-color', 'rgb(8, 8, 8)');
+    await expect(selected).toHaveCSS('background-color', 'rgb(255, 245, 0)');
+  });
+
   test('mounts, navigates, pans, activates, and replaces data', async ({ page }) => {
     const timeline = page.getByLabel('Product delivery timeline');
     const item = timeline.getByRole('button', { name: 'Customer interviews' });
@@ -19,7 +47,7 @@ test.describe('vanilla browser timeline', () => {
     await page.getByRole('button', { name: 'Zoom in' }).click();
     await expect(page.getByText(/rangeChange .* via zoomIn/)).toBeVisible();
 
-    const box = await timeline.boundingBox();
+    const box = await timeline.locator('.chronaxis-items').boundingBox();
     expect(box).not.toBeNull();
     await page.mouse.move(box!.x + box!.width * 0.7, box!.y + 120);
     await page.mouse.down();
@@ -51,6 +79,7 @@ test.describe('vanilla browser timeline', () => {
     await timeline.getByRole('button', { name: 'Customer interviews' }).click({ clickCount: 2 });
     expect(await page.evaluate(() => window.getSelection()?.toString())).toBe('');
 
+    await root.locator('.chronaxis-items').scrollIntoViewIfNeeded();
     const plot = await root.locator('.chronaxis-items').boundingBox();
     expect(plot).not.toBeNull();
     const emptyPoint = { x: plot!.x + 5, y: plot!.y + plot!.height - 5 };
@@ -64,9 +93,10 @@ test.describe('vanilla browser timeline', () => {
   });
 
   test('overlay mode follows the later item DOM sibling at a shared pointer target', async ({ page }) => {
-    const timeline = page.getByLabel('Product delivery timeline');
-    const earlier = timeline.getByRole('button', { name: 'Customer interviews' });
-    const later = timeline.getByRole('button', { name: 'Market landscape' });
+    const timeline = page.getByLabel('Overlay overlap timeline');
+    await timeline.scrollIntoViewIfNeeded();
+    const earlier = timeline.getByRole('button', { name: 'Checkout UI' });
+    const later = timeline.getByRole('button', { name: 'Experiment wiring' });
     const [earlierBox, laterBox] = await Promise.all([earlier.boundingBox(), later.boundingBox()]);
     expect(earlierBox).not.toBeNull();
     expect(laterBox).not.toBeNull();
@@ -88,10 +118,10 @@ test.describe('vanilla browser timeline', () => {
         ?.dataset.chronaxisItemId ?? null,
       point,
     );
-    expect(hitItemId).toBe('landscape');
+    expect(hitItemId).toBe('experiment-wiring');
 
     await page.mouse.click(point.x, point.y);
-    await expect(page.getByText(/itemClick — Market landscape/)).toBeVisible();
+    await expect(page.locator('#overlay-overlap-event')).toHaveText('Activated: Experiment wiring');
   });
 
   test('stack mode gives overlapping items distinct native targets and preserves panning', async ({ page }) => {

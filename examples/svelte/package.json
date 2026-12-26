@@ -9,8 +9,8 @@
     "typecheck": "svelte-check --tsconfig ./tsconfig.json"
   },
   "dependencies": {
-    "@chronaxis/browser": "0.4.0",
-    "@chronaxis/svelte": "0.4.0",
+    "@chronaxis/browser": "1.0.0",
+    "@chronaxis/svelte": "1.0.0",
     "svelte": "^5.60.2"
   },
   "devDependencies": {

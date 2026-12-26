@@ -51,35 +51,9 @@ const timeline = createTimeline<DemoItemData>(container, {
   range: { start: '2026-01-01T00:00:00Z', end: '2026-04-01T00:00:00Z' },
   rows,
   items,
-  renderItem(item) {
-    const content = container.ownerDocument.createElement('span');
-    content.className = 'demo-item-content';
-    const label = container.ownerDocument.createElement('strong');
-    label.textContent = item.label ?? item.id;
-    const owner = container.ownerDocument.createElement('small');
-    owner.textContent = item.data?.owner ?? 'Unassigned';
-    content.append(label, owner);
-    return content;
-  },
-  renderRowLabel(row) {
-    const label = container.ownerDocument.createElement('span');
-    label.className = 'demo-row-label';
-    label.textContent = `◆ ${row.label}`;
-    return label;
-  },
-  formatTick({ time, unit, defaultLabel }) {
-    if (unit !== 'day' && unit !== 'week') return defaultLabel;
-    return new Intl.DateTimeFormat('en-GB', {
-      day: 'numeric', month: 'short', timeZone: 'UTC',
-    }).format(time);
-  },
-  getItemClassName(item) {
-    return item.data ? `demo-item--${item.data.status}` : undefined;
-  },
-  getRowClassName(row) {
-    return `demo-row--${row.id}`;
-  },
+  overlap: { mode: 'stack', laneGap: 6 },
 });
+timeline.selectItem('flows');
 
 const overlapRows: readonly TimelineRow[] = [
   { id: 'release-work', label: 'Release work' },

@@ -3,7 +3,7 @@
 In a Solid 1.9 TypeScript project with `vite-plugin-solid`, install [`@chronaxis/solid`](https://www.npmjs.com/package/@chronaxis/solid) and [`@chronaxis/browser`](https://www.npmjs.com/package/@chronaxis/browser) from npm.
 
 ```sh
-npm install @chronaxis/solid@0.4.0 @chronaxis/browser@0.4.0
+npm install @chronaxis/solid@1.0.0 @chronaxis/browser@1.0.0
 ```
 
 Use `"jsx": "preserve"` and `"jsxImportSource": "solid-js"` in your TypeScript compiler options. If you target the minimum `solid-js@1.9.0`, use `babel-preset-solid@1.9.0` for the JSX transform, as in the compatibility test.

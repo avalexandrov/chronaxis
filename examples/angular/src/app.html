@@ -1,7 +1,7 @@
 <main>
   <header>
-    <div class="brand"><span aria-hidden="true"></span>Chronaxis in Angular</div>
-    <span>Angular 21</span>
+    <div class="brand">Chronaxis</div>
+    <span class="framework">Angular 21</span>
   </header>
   <h1>Release schedule</h1>
   <p>March 2026 · Select a task to see its owner. Drag the schedule to pan.</p>
@@ -18,7 +18,7 @@
       <chronaxis-timeline role="region" aria-label="Angular project timeline"
         [rows]="data().rows" [items]="data().items" [initialRange]="initialRange"
         [overlap]="{ mode: 'stack' }" [getItemClassName]="itemClass" [renderItem]="renderTask"
-        [defaultRowHeight]="66" [rowLabelWidth]="128" [itemHeight]="32"
+        [defaultRowHeight]="66" [rowLabelWidth]="148" [itemHeight]="32"
         (rangeChange)="range.set($event.range)" (selectionChange)="selected.set($event.selectedItem)" />
       <div class="details">
         <span role="status">

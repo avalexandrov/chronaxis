@@ -1,0 +1,50 @@
+@import './theme.css';
+
+main { width: min(1180px, 94%); margin: auto; padding-bottom: 60px; }
+header, .title, .range, .details, footer, .event-panel__heading {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+header, .title, .details, section .toolbar, .event-panel__heading { justify-content: space-between; }
+header { padding: 20px 0; border-bottom: 2px solid; margin-bottom: clamp(26px, 4vw, 48px); }
+.framework { background: var(--ink); color: white; padding: 6px 10px; }
+h1 + p { max-width: 70ch; margin-top: 12px; }
+.date { margin-bottom: 10px; }
+.toolbar, .demo-toolbar { margin-top: 28px; padding: 14px 0; border-block: 1px solid; }
+section .toolbar { font: 14px ui-monospace, monospace; }
+.range span { color: var(--muted); }
+.instructions { font-size: .85rem; padding: 12px 0; }
+.instructions span { margin-inline: 5px; }
+.details, .events, .event-panel, .empty, .unmounted {
+  padding: 16px;
+  border-bottom: 1px solid;
+  background: #f5f5f3;
+  font-size: .9rem;
+  font-variant-numeric: tabular-nums;
+}
+.details span { display: block; }
+.details strong { background: var(--accent); }
+footer { margin-top: 24px; }
+.events h2, .event-panel h2 { font-size: 1.12rem; letter-spacing: -.03em; }
+.events p, .events ul, .events ol { margin: 10px 0 0; }
+.events ul, .events ol, #event-log { font: .82rem/1.7 ui-monospace, monospace; padding-left: 24px; }
+.empty, .unmounted { padding-block: 48px; text-align: center; }
+
+/* Leave room for the striped edge when a demo supplies custom DOM. */
+.chronaxis-item:not(.chronaxis-item--default, .chronaxis-item--short)::after {
+  content: "";
+  width: 22px;
+  flex: none;
+  height: 100%;
+  margin: 0 -9px 0 auto;
+  background: var(--stripe);
+}
+.chronaxis-item:not(.chronaxis-item--default) { gap: 6px; }
+.chronaxis-item--short:not(.chronaxis-item--default) { padding-inline: 4px; }
+@media (max-width: 600px) {
+  main { width: calc(100% - 28px); }
+  .chronaxis-item { font-size: 11px; }
+  .details, .events, .event-panel { padding: 12px 8px; }
+}

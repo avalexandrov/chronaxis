@@ -3,7 +3,7 @@
 In a Svelte 5 TypeScript project with Vite and `@sveltejs/vite-plugin-svelte`, install [`@chronaxis/svelte`](https://www.npmjs.com/package/@chronaxis/svelte) and [`@chronaxis/browser`](https://www.npmjs.com/package/@chronaxis/browser) from npm.
 
 ```sh
-npm install @chronaxis/svelte@0.4.0 @chronaxis/browser@0.4.0
+npm install @chronaxis/svelte@1.0.0 @chronaxis/browser@1.0.0
 ```
 
 Use the following `svelte.config.js` in the project root for TypeScript preprocessing. If you already have this file, keep your other settings and update the preprocessor. This lets the example compile on the first Svelte 5 release as well.

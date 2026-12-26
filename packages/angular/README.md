@@ -1,7 +1,7 @@
 # @chronaxis/angular
 
 ```sh
-npm install @chronaxis/angular@0.4.0 @chronaxis/browser@0.4.0
+npm install @chronaxis/angular@1.0.0 @chronaxis/browser@1.0.0
 ```
 
 Standalone Chronaxis adapter for Angular 21 and 22. The supported `@angular/core` peer range is `^21.0.0 || ^22.0.0`. See the [Angular quickstart](https://avalexandrov.github.io/chronaxis/guide/angular/) for a complete application. Import `@chronaxis/browser/styles.css` globally.
